@@ -603,6 +603,33 @@ button.chipv.mine{border-color:#7fb0ff;box-shadow:0 0 0 2px #2b49b366}
 .opts .row .vw{min-width:0;flex:none}
 .opts .row .vw span{min-width:0}
 .ogrp .row{column-gap:8px;row-gap:8px}
+/* выразительные кубики */
+.dicebox{display:flex;flex-direction:column;align-items:center;gap:max(6px,1cqi)}
+.dice{gap:max(12px,2.6cqi);perspective:600px}
+.die,.center .die{width:max(52px,10.5cqi);border-radius:22%;padding:11%;gap:0;border-width:2px!important;
+ background:radial-gradient(circle at 30% 25%,#fff 0 28%,#fbf4e6 60%,#eadbbd 100%);
+ border:1px solid #d9c39b;
+ box-shadow:inset 0 calc(-1*max(4px,.8cqi)) 0 #e2cfa8,inset 0 2px 0 #fff,0 max(5px,1cqi) 0 #b48f5a,0 max(8px,1.6cqi) max(14px,2.6cqi) #0004}
+.die i{margin:7%;border-radius:50%}
+.die i.on{background:radial-gradient(circle at 35% 30%,#5a3a28,#1a0e08 70%);box-shadow:inset 0 -1px 1px #fff3,0 1px 0 #fff}
+.die.d1 i.on{background:radial-gradient(circle at 35% 30%,#ff6a4a,#b21d0a 70%);transform:scale(1.35)}
+.dice.roll .die{animation:tumble .75s cubic-bezier(.2,.8,.3,1.1) both}
+.dice.roll .die.dk1{animation-delay:.08s}
+@keyframes tumble{0%{transform:translateY(-70%) rotate(-260deg) scale(.55);opacity:.2}
+ 55%{transform:translateY(8%) rotate(18deg) scale(1.08);opacity:1}
+ 75%{transform:translateY(-10%) rotate(-6deg) scale(.98)}
+ 100%{transform:none}}
+.dsum{font-size:max(14px,2.3cqi);font-weight:600;color:#5a3a22;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.dsum b{font-family:Unbounded,sans-serif;font-weight:800;font-size:1.35em;color:var(--ink)}
+.dsum.pop{animation:dpop .9s ease-out}
+@keyframes dpop{0%,55%{opacity:0;transform:scale(.7)}80%{transform:scale(1.12);opacity:1}100%{transform:none}}
+.dbadge{background:linear-gradient(#ffd23f,#e9a800);color:#2a1a12;font-family:Unbounded,sans-serif;font-weight:800;font-size:.85em;padding:3px 10px;border-radius:99px;box-shadow:0 2px 0 #b07a00}
+.dicebox.dbl .die{border-color:#e9a800;box-shadow:inset 0 calc(-1*max(4px,.8cqi)) 0 #f2d48a,inset 0 2px 0 #fff,0 max(5px,1cqi) 0 #c98a00,0 0 0 max(3px,.5cqi) #ffd23f,0 0 max(18px,3.4cqi) #ffd23faa}
+@media(prefers-reduced-motion:reduce){.dice.roll .die,.dsum.pop{animation:none}}
+@container (max-width:560px){.die,.center .die{width:46px}.dsum{font-size:13px}}
+.btn.neg2{border-color:#d63a1e;color:#a1260f}
+.mrow .btn.sbtn{min-width:62px}
+.btn.kickarm{background:#d63a1e;color:#fff}
 </style>
 </head>
 <body>
@@ -776,7 +803,7 @@ const CITY=[
 
 /* ===== Донерполия: правила по ТЗ v2. Исполняются только у хозяина; клиенты используют помощники для отрисовки и причин. ===== */
 const LATE_FEE=2000,START_MONEY=15000,GO_PAY=2000,JAIL_FEE=500,LOAN_FEE=0.2,LOAN_RATE=0.1,LOAN_MAX=12000;
-const BUY_T=30000,END_T=15000,AUC_T=15000,AUC_EXT=8000,TRADE_T=30000,RESUME_MIN=15000;
+const AUTO_END=2200,BUY_T=30000,END_T=15000,AUC_T=15000,AUC_EXT=8000,TRADE_T=30000,RESUME_MIN=15000;
 let state=null,NOWV=Date.now();
 const now=()=>NOWV;
 const ceil10=x=>Math.ceil(x/10-1e-9)*10,round10=x=>Math.round(x/10)*10,floor10=x=>Math.floor(x/10+1e-9)*10;
@@ -787,7 +814,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 
 function newState(){return{v:2,version:0,phase:'lobby',players:[],turn:0,turnId:0,step:null,props:{},dice:[3,4],rollId:0,lastSum:7,dbl:0,extra:false,
  pending:null,auction:null,obl:[],trades:[],city:null,pot:0,log:[],event:null,lastCell:null,winner:null,tmr:null,decks:null,
- opt:{special:true,chaos:false,late:15,timer:120,pot:true,events:true,loan:false,tmo:true,money:15000,salary:2000,goDouble:false,auction:true,trade:true,cards:true,jailRent:true,build:'one',limit:0},savedAt:0}}
+ opt:{special:true,chaos:false,late:40,timer:120,pot:true,events:true,loan:false,tmo:true,money:15000,salary:2000,goDouble:false,auction:true,trade:true,cards:true,jailRent:true,build:'one',limit:0},savedAt:0}}
 const P=id=>state.players.find(p=>p.id===id);
 const cur=()=>state.players[state.turn];
 const alive=()=>state.players.filter(p=>!p.out);
@@ -812,10 +839,10 @@ function canBuild(pid,i){const c=C[i],pr=own(i);if(!c||c.type!=='street'||!pr||p
 function canSell(pid,i){const c=C[i],pr=own(i);if(!c||c.type!=='street'||!pr||pr.o!==pid||pr.h<=0)return false;return pr.h===Math.max(...levels(c.g))}
 function canMort(pid,i){const pr=own(i);return!!pr&&pr.o===pid&&!pr.m&&!groupBuilt(i)}
 function canUnmort(pid,i){const pr=own(i);return!!pr&&pr.o===pid&&pr.m}
-const OPT_VALUES={timer:[0,60,120,180],late:[0,8,10,15,20],money:[10000,15000,20000,25000],salary:[1000,2000,3000],limit:[0,30,45,60,90],build:['one','many'],
+const OPT_VALUES={timer:[0,60,120,180],late:[0,20,25,30,40,60],money:[10000,15000,20000,25000],salary:[1000,2000,3000],limit:[0,30,45,60,90],build:['one','many'],
  pot:[true,false],events:[true,false],loan:[true,false],tmo:[true,false],goDouble:[true,false],auction:[true,false],trade:[true,false],cards:[true,false],jailRent:[true,false],special:[true,false],chaos:[true,false]};
 function optVal(k,v){const L=OPT_VALUES[k];if(!L)return undefined;if(typeof L[0]==='boolean')v=v===true||v==='true'||v===1||v==='1';else if(typeof L[0]==='number')v=+v;return L.includes(v)?v:undefined}
-const PRESETS={quick:{money:10000,late:8,limit:45,timer:60,goDouble:false},normal:{money:15000,late:15,limit:0,timer:120,goDouble:false}};
+const PRESETS={quick:{money:10000,late:25,limit:45,timer:60,goDouble:false},normal:{money:15000,late:40,limit:0,timer:120,goDouble:false}};
 const MORT_LIMIT=8,RAIL=[400,800,1500,3000],UTIL=[60,150];
 const utilK=pid=>UTIL[countType(pid,'util')===2?1:0];
 const mortAge=i=>{const pr=own(i);return pr&&pr.m?Math.max(0,(state.round||1)-(pr.mR||state.round||1)):0};
@@ -866,14 +893,14 @@ function flow(){
  if(s==='pre'||s==='auction')return;
  if(state.pending){if(s!=='buy'){state.step='buy';setTimer(T())}return}
  if(turnObl().length){if(s!=='debt'){state.step='debt';state.tmr=null}return}
- if(s!=='post'){state.step='post';setTimer(T())}}
+ if(s!=='post'){state.step='post';if(state.extra)setTimer(T());else{state.tmr=null;state.autoEnd=now()+AUTO_END}}}
 function startGame(){
  shuffle(state.players);
  state.opt=Object.assign(newState().opt,state.opt);const SM=state.opt.money||START_MONEY;
  state.players.forEach(p=>{delete p.builtTurn;delete p.tradeTurn});
  state.players.forEach(p=>Object.assign(p,{pos:0,money:SM,jail:false,jt:0,cards:[],loan:0,out:false}));
  Object.assign(state,{phase:'play',turn:0,turnId:0,props:{},pending:null,auction:null,obl:[],trades:[],city:null,pot:0,event:null,lastCell:null,winner:null,
-  round:1,lastCity:null,chaos:null,lastChaos:null,votes:{},decks:{ch:shuffle(CH.map((_,i)=>i)),cs:shuffle(CS.map((_,i)=>i))},endsAt:state.opt.limit?now()+state.opt.limit*60000:0});
+  round:1,lastCity:null,chaos:null,lastChaos:null,votes:{},decks:{ch:shuffle(CH.map((_,i)=>i)),cs:shuffle(CS.map((_,i)=>i))},endsAt:state.opt.limit?now()+state.opt.limit*60000:0,startedAt:now(),lateLogged:false});
  state.stats=null;state.players.forEach(p=>{st(p.id);p.bot=false;delete p.offSince});state.log=[];log('Игра началась! У всех по '+fmt(SM)+'.','good');startTurn();snapHist()}
 function capital(p){let v=p.money-(p.loan||0);ownedBy(p.id).forEach(i=>{const pr=own(i);v+=pr.m?mortVal(i):C[i].price;if(C[i].type==='street')v+=pr.h*HC[C[i].g]});return v}
 function finishByTime(){snapHist();const best=alive().map(p=>[p,capital(p)]).sort((a,b)=>b[1]-a[1]);const w=best[0][0];
@@ -881,6 +908,7 @@ function finishByTime(){snapHist();const best=alive().map(p=>[p,capital(p)]).sor
  log('Время партии вышло! Побеждает самый богатый: '+w.name+' — капитал '+fmt(best[0][1])+'.','good');ev('Время партии вышло','Самый богатый — '+w.name+': '+fmt(best[0][1])+'.',w.color)}
 function startTurn(){
  if(state.endsAt&&now()>=state.endsAt){finishByTime();return}
+ if(lateGame()&&!state.lateLogged){state.lateLogged=true;log('Прошло '+state.opt.late+' минут — поздняя игра: проход Старта теперь отнимает '+fmt(LATE_FEE)+'.','bad')}
  const p=cur();state.turnId++;state.trail=null;
  if(state.trades.length){const old=state.trades.filter(t=>t.from!==p.id);if(old.length){old.forEach(t=>log('Предложение обмена '+P(t.from).name+' → '+P(t.to).name+' отменено: ход перешёл.'));state.trades=state.trades.filter(t=>t.from===p.id)}}state.dbl=0;state.extra=false;state.pending=null;
  if(state.city&&state.city.owner===p.id){log('Событие «'+state.city.t+'» закончилось.');state.city=null}
@@ -898,11 +926,11 @@ function chaosRound(){if(!state.opt.chaos||state.round<2||(state.round-1)%5)retu
  state.chaos={k:e.k,t:e.t,d:e.d,until:state.round+4};log('Хаос на 5 кругов: '+e.t+'. '+e.d,'turn');ev('Хаос: '+e.t,e.d+' Действует 5 кругов.','#8e44c9')}
 function newRound(){snapHist();state.round=(state.round||1)+1;log('Круг '+state.round,'turn');
  if(state.chaos&&state.round>state.chaos.until){log('Хаос «'+state.chaos.t+'» закончился.');state.chaos=null}chaosRound();
- if(state.opt.late&&state.round===state.opt.late)log('Поздняя игра: теперь проход Старта отнимает '+fmt(LATE_FEE)+'.','bad');
  Object.keys(state.props).map(Number).forEach(i=>{const pr=own(i);if(pr&&pr.m&&mortAge(i)>=MORT_LIMIT){const o=P(pr.o);delete state.props[i];log('Банк забрал «'+C[i].name+'» у '+(o?o.name:'игрока')+': залог не выкупили за '+MORT_LIMIT+' кругов.','bad')}})}
 function nextTurn(){if(alive().length<=1)return;let n=state.turn;do{n=(n+1)%state.players.length}while(state.players[n].out);if(n<=state.turn)newRound();state.turn=n;startTurn()}
 function nextAliveAfter(id){const i=state.players.findIndex(p=>p.id===id);for(let k=1;k<=state.players.length;k++){const q=state.players[(i+k)%state.players.length];if(!q.out&&q.id!==id)return q}return null}
-const lateGame=()=>!!state.opt.late&&(state.round||1)>=state.opt.late;
+const lateAt=()=>state.opt.late&&state.startedAt?state.startedAt+state.opt.late*60000:0;
+const lateGame=()=>!!lateAt()&&now()>=lateAt();
 function passStart(p){if(lateGame()){log(p.name+' проходит Старт в поздней игре: −'+fmt(LATE_FEE),'bad');charge(p,LATE_FEE,{k:'bank'},'поздний Старт')}
  else{const g=salary();p.money+=g;log(p.name+' проходит Старт'+(g?': +'+fmt(g):', но зарплату задержали'),g?'good':'')}
  if(p.loan>0){const pay=Math.min(p.loan,Math.max(1000,ceil10(p.loan*0.25))),rest=p.loan-pay,int=rest>0?ceil10(rest*LOAN_RATE):0;
@@ -1040,6 +1068,7 @@ function botTick(t){if(state.phase!=='play')return false;let ch=false;
  state.players.forEach(p=>{if(p.out)return;if(p.online===false){if(!p.offSince)p.offSince=t;if(!p.bot&&t-p.offSince>=BOT_AFTER){p.bot=true;ch=true;log(p.name+': без связи 2 минуты — ходит бот, пока игрок не вернётся.','turn')}}else if(p.offSince||p.bot){delete p.offSince;if(p.bot){p.bot=false;ch=true;log(p.name+': снова в игре — бот уходит.','good')}}});
  if(t<(state.botNext||0))return ch;if(botStep(t)){state.botNext=t+BOT_DELAY;ch=true}return ch}
 function tick(t){NOWV=t;if(state.phase!=='play')return false;let ch=botTick(t);if(state.phase!=='play')return true;
+ if(state.step==='post'&&!state.extra&&!state.auction&&state.autoEnd&&t>=state.autoEnd&&!turnObl().length&&!state.trades.some(x=>x.from===cur().id)){state.autoEnd=0;nextTurn();return true}
  if(state.auction){if(t>=state.auction.ends){endAuction();ch=true}else return false}
  const nt=state.trades.length;cleanTrades();if(state.trades.length!==nt)ch=true;
  if(T()){for(const o of [...state.obl]){if(o.ends&&t>=o.ends&&state.obl.includes(o)){const d=P(o.from);if(d&&!d.out){if(state.opt.tmo&&d.online!==false){log('Время на оплату вышло: '+d.name+' банкрот.','bad');bankrupt(d)}else forceSettle(d);if(state.phase==='play')flow();ch=true}}}
@@ -1050,7 +1079,8 @@ function tick(t){NOWV=t;if(state.phase!=='play')return false;let ch=botTick(t);i
 function shiftTimers(t){/* восстановление: время простоя не считается, минимум 15 с */
  const d=t-(state.savedAt||t);const sh=x=>x?Math.max(x+d,t+RESUME_MIN):x;
  if(state.tmr)state.tmr.ends=sh(state.tmr.ends);if(state.auction)state.auction.ends=sh(state.auction.ends);
- state.obl.forEach(o=>o.ends=sh(o.ends));state.trades.forEach(x=>x.ends=sh(x.ends))}
+ state.obl.forEach(o=>o.ends=sh(o.ends));state.trades.forEach(x=>x.ends=sh(x.ends));
+ if(d>0){if(state.startedAt)state.startedAt+=d;if(state.endsAt)state.endsAt+=d}}
 
 /* ---- команды ---- */
 function act(pid,a,t){NOWV=t||Date.now();try{const r=act_(pid,a||{});return r}catch(e){console.error(e);return'Ошибка: '+e.message}}
@@ -1125,6 +1155,9 @@ function act_(pid,a){
    for(let k=0;k<tr.give.cards;k++)p.cards.push(f.cards.shift());for(let k=0;k<tr.get.cards;k++)f.cards.push(p.cards.shift());
    state.trades=state.trades.filter(x=>x!==tr);cleanTrades();{const v=propVal(tr.give.cells)+propVal(tr.get.cells)+tr.give.money+tr.get.money,S=state.stats;if(S&&(!S.maxDeal||v>S.maxDeal.amt))S.maxDeal={amt:v,who:f.id,with:p.id,kind:'trade'}}log(f.name+' и '+p.name+' договорились об обмене!','good');return}
   case 'tradecancel':{const tr=state.trades.find(x=>x.from===p.id);if(!tr)return'Нет активного предложения';state.trades=state.trades.filter(x=>x!==tr);resumeTmr();log(p.name+' отменяет обмен');return}
+  case 'kick':{if(p.id!==state.hostId)return'Только хозяин комнаты';const q=P(a.who);if(!q||q.out)return'Нет такого игрока';if(!q.bot)return'Выгнать можно только игрока, за которого ходит бот';
+   state.obl=state.obl.filter(o=>o.from!==q.id);state.trades=state.trades.filter(t=>t.from!==q.id&&t.to!==q.id);if(state.auction&&state.auction.by===q.id){state.auction.by=null;state.auction.bid=0}
+   q.kicked=true;log(q.name+': хозяин убрал из игры. Заведения снова свободны.','bad');if(state.pending&&cur()===q)state.pending=null;bankrupt(q);return}
   case 'botify':{if(p.id!==state.hostId)return'Только хозяин комнаты';const q=P(a.who);if(!q||q.out)return'Нет такого игрока';if(q.online!==false)return'Игрок на связи — бот не нужен';q.bot=true;q.offSince=q.offSince||now();log(q.name+': хозяин включил бота, пока игрок не вернётся.','turn');return}
   case 'skipturn':{if(p.id!==state.hostId)return'Только хозяин комнаты';const ds=state.step==='debt'?turnObl().map(o=>P(o.from)):[cur()];
    if(!ds.some(d=>d&&!d.online))return'Все нужные игроки на связи';log('Хозяин делает ход за игрока без связи');autoStep(true);return}
@@ -1477,7 +1510,7 @@ function cellHTML(i){
  if(pr&&pr.m)inner+='<span class="mtag">залог</span>';
  if(state.opt.special&&(i===19||i===26))inner+='<span class="spc" title="Особая клетка">✦</span>';
  return '<div class="'+cls+'" style="'+st+'" data-a="cell" data-i="'+i+'" title="'+esc(c.name)+'">'+inner+'</div>'}
-function dieHTML(v){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v]||[];let s='';for(let k=0;k<9;k++)s+='<i'+(on.includes(k)?' class="on"':'')+'></i>';return '<div class="die'+(v===1?' d1':'')+'">'+s+'</div>'}
+function dieHTML(v,k){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v]||[];let s='';for(let k=0;k<9;k++)s+='<i'+(on.includes(k)?' class="on"':'')+'></i>';return '<div class="die'+(v===1?' d1':'')+' dk'+(k||0)+'">'+s+'</div>'}
 function oblLine(o){return esc(o.why)+': '+fmt(o.amt)+' → '+esc(o.to.k==='p'?P(o.to.id).name:o.to.k==='pot'?'Лавочка':o.to.k==='multi'?'другие игроки':'банк')}
 function stepIdx(){const st=state.step;return st==='pre'?0:st==='post'?2:1}
 function evIcon(){const e=state.event;if(!e)return'';if(e.title==='Шанс')return icon(7,'evi');if(e.title==='Конверт от апашки')return icon(2,'evi');
@@ -1500,8 +1533,8 @@ function actionsHTML(){
  let tip='';
  if(au)tip='Аукцион! Ставки делают все';
  else if(mo.length)tip='Оплати долг или продай что-нибудь';
- else if(mine){tip=state.step==='buy'&&!state.opt.auction?'Купи заведение или откажись':state.step==='pre'?(c.jail?'Ты у тёщи: выброси дубль или откупись':'Брось кубики'):state.step==='buy'?'Купи заведение или отдай на аукцион':state.step==='post'?(state.extra?'Дубль! Бросай ещё раз':'Можно строить, меняться — потом заканчивай ход'):state.step==='debt'?'Ждём, пока другие заплатят':''}
- else{const w=[...new Set(turnObl().map(o=>P(o.from).name))];tip=state.step==='debt'&&w.length?'Ждём оплаты: '+w.join(', '):state.step==='pre'?c.name+' бросает кубики':state.step==='buy'?c.name+' решает, покупать ли':state.step==='post'?c.name+' заканчивает ход':''}
+ else if(mine){tip=state.step==='buy'&&!state.opt.auction?'Купи заведение или откажись':state.step==='pre'?(c.jail?'Ты у тёщи: выброси дубль или откупись':'Можно строить и меняться, потом брось кубики'):state.step==='buy'?'Купи заведение или отдай на аукцион':state.step==='post'?(state.extra?'Дубль! Бросай ещё раз':'Ход сейчас перейдёт к следующему игроку'):state.step==='debt'?'Ждём, пока другие заплатят':''}
+ else{const w=[...new Set(turnObl().map(o=>P(o.from).name))];tip=state.step==='debt'&&w.length?'Ждём оплаты: '+w.join(', '):state.step==='pre'?c.name+' бросает кубики':state.step==='buy'?c.name+' решает, покупать ли':state.step==='post'?(state.extra?c.name+' бросает ещё раз':'Ход переходит к следующему'):''}
  h+='<div class="tcard'+(mine?' me':'')+'" style="--c:'+c.color+'"><span class="ava">'+aniSVG(c.an)+'</span><div class="tw"><div class="tname">'+(mine?'Твой ход!':'Ходит '+esc(c.name))+(c.jail?' <small>у тёщи</small>':'')+(c.online?'':' <small>нет связи</small>')+'</div><div class="tsub">'+esc(tip)+'</div></div></div>';
  if(state.phase==='play'&&!au){const si=stepIdx();h+='<div class="steps">'+['Бросок','Клетка','Итог'].map((t,k)=>'<span class="'+(k<si?'done':k===si?'now':'')+'">'+(k<si?'✓ ':'')+t+'</span>').join('<i>›</i>')+'</div>'}
  h+=trailHTML();
@@ -1518,7 +1551,7 @@ function actionsHTML(){
  if(mine){
   if(state.step==='pre'){if(c.jail)btn=B({t:'roll'},'Бросить на дубль ('+(c.jt+1)+'/3)','alt big',false,'dice')+B({t:'payjail'},'Откупиться '+fmt(JAIL_FEE),'',false,'door')+(c.cards.length?B({t:'usecard'},'Карточка выхода','ghost',false,'key'):'');else btn=B({t:'roll'},'Бросить кубики','alt big',false,'dice')}
   else if(state.step==='buy'){h+=buyCard(state.pending.cell,s);const cc=C[state.pending.cell];btn=B({t:'buy'},'Купить за '+fmt(cc.price),'big',false,'cart')+B({t:'auction'},state.opt.auction?'На аукцион':'Не покупать','ghost',false,state.opt.auction?'gavel':'skip')}
-  else if(state.step==='post')btn=state.extra?B({t:'roll'},'Дубль! Бросить ещё','alt big',false,'dice'):B({t:'end'},'Закончить ход','big',false,'flag');
+  else if(state.step==='post')btn=state.extra?B({t:'roll'},'Дубль! Бросить ещё','alt big',false,'dice'):'';
  }else if(state.step==='buy'&&state.pending)h+=buyCard(state.pending.cell,c,true);
  if(net.role==='host'&&state.phase==='play'){const need=state.step==='debt'?turnObl().map(o=>P(o.from)):[c];if(need.some(d=>d&&!d.online&&d.pid!==me.pid))btn+=B({t:'skipturn'},'Сходить за игрока без связи','ghost',false,'skip')}
  const myTr=s&&state.trades.find(t=>t.from===s.id);
@@ -1528,21 +1561,33 @@ function actionsHTML(){
  if(state.tmr&&!mo.length)h+=state.tmr.paused!=null?'<div class="tmr paused"><div class="tb" style="width:'+Math.round(state.tmr.paused/state.tmr.tot*100)+'%"></div><span class="tt">пауза: идёт обмен</span></div>':tmrHTML(state.tmr.ends,state.tmr.tot,state.opt.tmo?'потом — банкротство':'');
  if(state.chaos)h+='<div class="city chaos"><b>Хаос: '+esc(state.chaos.t)+'</b> '+esc(state.chaos.d)+' <span>до '+state.chaos.until+'-го круга</span></div>';
  if(state.city)h+='<div class="city"><b>'+esc(state.city.t)+'</b> '+esc(state.city.d.replace(' до конца круга',''))+' <span>до хода '+esc((P(state.city.owner)||{}).name||'')+'</span></div>';
- h+='<div class="round'+(lateGame()?' late':'')+'">Круг <b>'+(state.round||1)+'</b>'+(lateGame()?' · <span>Старт отнимает '+fmt(LATE_FEE)+'</span>':state.opt.late&&state.opt.late-(state.round||1)<=3?' · с '+state.opt.late+'-го круга Старт отнимает '+fmt(LATE_FEE):'')+'</div>';
+ h+='<div class="round'+(lateGame()?' late':'')+'">Круг <b>'+(state.round||1)+'</b>'+(lateGame()?' · <span>Старт отнимает '+fmt(LATE_FEE)+'</span>':lateAt()?' · до поздней игры <b data-glim="'+lateAt()+'"><b></b></b>':'')+'</div>';
  if(state.endsAt)h+='<div class="glim" data-glim="'+state.endsAt+'">До конца партии: <b></b></div>';
  if(state.opt.pot&&state.pot)h+='<div class="pot">'+icon(20,'poti')+'На Лавочке: <b>'+fmt(state.pot)+'</b></div>';
  return h}
 function renderBoard(){
  let h='';for(let i=0;i<40;i++)h+=cellHTML(i);
- h+='<div class="center"><div class="logo">ДОНЕРПОЛИЯ</div><div class="dice'+(state.rollId!==lastRoll&&lastRoll>=0?' roll':'')+'">'+dieHTML(state.dice[0])+dieHTML(state.dice[1])+'</div><div class="acts">'+actionsHTML()+'</div></div>';
+ const dd=state.dice,isD=dd[0]===dd[1]&&state.rollId>0,fresh=state.rollId!==lastRoll&&lastRoll>=0;
+ h+='<div class="center"><div class="logo">ДОНЕРПОЛИЯ</div><div class="dicebox'+(isD?' dbl':'')+'"><div class="dice'+(fresh?' roll':'')+'">'+dieHTML(dd[0],0)+dieHTML(dd[1],1)+'</div>'+
+  (state.rollId>0?'<div class="dsum'+(fresh?' pop':'')+'">'+dd[0]+' + '+dd[1]+' = <b>'+(dd[0]+dd[1])+'</b>'+(isD?'<span class="dbadge">Дубль!</span>':'')+'</div>':'')+'</div><div class="acts">'+actionsHTML()+'</div></div>';
  const ah=actionsHTML(),sig=ah.replace(/data-end="\d+"|<span class="tt">[^<]*<\/span>/g,'');if(sig!==lastActSig){lastActSig=sig;shieldUntil=Date.now()+700}
  $('#board').innerHTML=h;$('#actbar').innerHTML=ah;lastRoll=state.rollId;syncVis();placeTokens();tickTimers()}
 /* фишки идут по клеткам */
-const vis={};let animT=null;const moving=new Set();
-function syncVis(){state.players.forEach(p=>{const t=p.out?null:p.pos;if(vis[p.id]==null||t==null){vis[p.id]=t;return}const d=(t-vis[p.id]+40)%40,bk=(vis[p.id]-t+40)%40;if(!d)return;
- if((d>12&&bk>3)||(p.jail&&t===10))vis[p.id]=t;else if(!animT)animT=setInterval(animStep,170)})}
-function animStep(){moving.clear();state.players.forEach(p=>{const t=p.out?null:p.pos;if(t==null){vis[p.id]=null;return}const d=(t-vis[p.id]+40)%40,bk=(vis[p.id]-t+40)%40;if(d>0&&d<=12){vis[p.id]=(vis[p.id]+1)%40;moving.add(p.id)}else if(bk>0&&bk<=3){vis[p.id]=(vis[p.id]+39)%40;moving.add(p.id)}else vis[p.id]=t});
- if(moving.size){placeTokens();SND.step()}else{clearInterval(animT);animT=null;placeTokens()}}
+const vis={};let animT=null;const moving=new Set(),paths={};let lastPathRoll=-1;
+function walk(from,to,dir){const r=[];let p=from;const n=dir<0?(from-to+40)%40:(to-from+40)%40;for(let k=0;k<n;k++){p=(p+dir+40)%40;r.push(p)}return r}
+function buildPath(){const t=state.trail;if(!t||!t.length||t[0].k!=='roll'||state.rollId===lastPathRoll)return;lastPathRoll=state.rollId;const p=cur();if(!p)return;
+ let at=vis[p.id]!=null?vis[p.id]:t[0].from,q=[],backNext=false;
+ for(const x of t){if(x.k==='card'){backNext=/назад/i.test(x.t);continue}
+  if(x.k==='jail'){const f=(10-at+40)%40,b=(at-10+40)%40;q=q.concat(walk(at,10,f<b?1:-1).map(v=>({v,fast:true})));at=10;continue}
+  if(x.k==='cell'){if(x.i===at)continue;const dir=backNext?-1:1;const seg=walk(at,x.i,dir);const fast=q.length>0&&seg.length>6;q=q.concat(seg.map(v=>({v,fast})));at=x.i;backNext=false}}
+ if(q.length){paths[p.id]=q;if(!animT)animT=setTimeout(animStep,120)}}
+function syncVis(){buildPath();state.players.forEach(p=>{const t=p.out?null:p.pos;if(paths[p.id])return;if(vis[p.id]==null||t==null){vis[p.id]=t;return}const d=(t-vis[p.id]+40)%40,bk=(vis[p.id]-t+40)%40;if(!d)return;
+ if((d>12&&bk>3)||(p.jail&&t===10))vis[p.id]=t;else if(!animT)animT=setTimeout(animStep,120)})}
+function animStep(){animT=null;moving.clear();let fast=true,any=false;
+ state.players.forEach(p=>{const t=p.out?null:p.pos;if(t==null){vis[p.id]=null;delete paths[p.id];return}
+  const q=paths[p.id];if(q&&q.length){const s=q.shift();vis[p.id]=s.v;moving.add(p.id);any=true;if(!s.fast)fast=false;if(!q.length){delete paths[p.id];vis[p.id]=s.v}return}
+  delete paths[p.id];const d=(t-vis[p.id]+40)%40,bk=(vis[p.id]-t+40)%40;if(d>0&&d<=12){vis[p.id]=(vis[p.id]+1)%40;moving.add(p.id);any=true;fast=false}else if(bk>0&&bk<=3){vis[p.id]=(vis[p.id]+39)%40;moving.add(p.id);any=true;fast=false}else vis[p.id]=t});
+ placeTokens();if(any){SND.step();animT=setTimeout(animStep,fast?75:165)}else{state.players.forEach(p=>{if(!p.out)vis[p.id]=p.pos});placeTokens()}}
 function placeTokens(){document.querySelectorAll('#board .toks').forEach(x=>x.remove());const s=mySeat();
  const by={};state.players.forEach(p=>{const v=vis[p.id];if(v!=null&&!p.out)(by[v]=by[v]||[]).push(p)});
  Object.keys(by).forEach(i=>{const cell=document.querySelector('#board .cell[data-i="'+i+'"]');if(!cell)return;const d=document.createElement('div');d.className='toks';
@@ -1568,7 +1613,7 @@ function renderPlayers(){
  state.players.forEach(p=>{const ob=oblTotal(p.id),turn=state.phase==='play'&&c===p;
   h+='<div class="pc pl'+(turn?' turn':'')+(p.out?' out':'')+(!p.online&&!p.out?' off':'')+'" data-pl="'+esc(p.id)+'" style="--c:'+p.color+'"><div class="pch" data-a="plhl" data-p="'+esc(p.id)+'">'+
    '<span class="ava">'+aniSVG(p.an)+'</span><div class="pci"><div class="pnm">'+esc(p.name)+(s&&p.id===s.id?' <small>(ты)</small>':'')+'</div><div class="ptags">'+
-   (turn?'<span class="tag turn">ходит</span>':'')+(p.id===state.hostId?'<span class="tag">хозяин</span>':'')+(p.jail?'<span class="tag jail">у тёщи</span>':'')+(!p.online&&!p.out?'<span class="tag">нет связи</span>':'')+(p.bot&&!p.out?'<span class="tag bot">бот</span>':'')+(p.cards.length?'<span class="tag">карточка ×'+p.cards.length+'</span>':'')+(p.out?'<span class="tag">банкрот</span>':'')+'</div></div>'+
+   (turn?'<span class="tag turn">ходит</span>':'')+(p.id===state.hostId?'<span class="tag">хозяин</span>':'')+(p.jail?'<span class="tag jail">у тёщи</span>':'')+(!p.online&&!p.out?'<span class="tag">нет связи</span>':'')+(p.bot&&!p.out?'<span class="tag bot">бот</span>':'')+(p.cards.length?'<span class="tag">карточка ×'+p.cards.length+'</span>':'')+(p.out?'<span class="tag">'+(p.kicked?'выгнан':'банкрот')+'</span>':'')+'</div></div>'+
    (p.out?'':'<div class="pmoney">'+deltaHTML(p)+'<b>'+fmt(p.money)+'</b><small>капитал '+fmt(capital(p))+'</small></div>')+'</div>';
   if(!p.out&&(p.loan||ob))h+='<div class="sub2">'+(p.loan?'Долг банку '+fmt(p.loan):'')+(p.loan&&ob?' · ':'')+(ob?'<span class="neg">Должен '+fmt(ob)+'</span>':'')+'</div>';
   const canTrade=state.opt.trade&&!p.out&&s&&p.id!==s.id&&!s.out&&state.phase==='play'&&cur()===s&&!state.auction&&s.tradeTurn!==state.turnId,sets=p.out?'':setsHTML(p);
@@ -1585,7 +1630,7 @@ function renderLoans(){const box=$('#loans'),s=mySeat();
  box.innerHTML=h+reasonsHTML()}
 function optSummary(){const o=state.opt,L=[];
  L.push(['Старт',fmt(o.money)+', зарплата '+fmt(o.salary)+(o.goDouble?' (×2 ровно на Старте)':'')]);
- if(o.late)L.push(['Поздняя игра','с '+o.late+'-го круга Старт отнимает '+fmt(LATE_FEE)]);
+ if(o.late)L.push(['Поздняя игра','через '+o.late+' мин после начала Старт отнимает '+fmt(LATE_FEE)]);
  L.push(['Таймер',o.timer?o.timer/60+' мин'+(o.tmo?', потом банкротство':', потом автоход'):'выключен']);
  if(o.limit)L.push(['Партия',o.limit+' мин, потом побеждает самый богатый']);
  const on=[],off=[];[['auction','аукцион'],['trade','обмены'],['cards','карточки'],['events','события'],['pot','Лавочка'],['loan','займ']].forEach(([k,n])=>(o[k]?on:off).push(n));
@@ -1597,7 +1642,7 @@ function optSummary(){const o=state.opt,L=[];
  return '<h2>Настройки партии</h2>'+L.map(x=>'<div class="lrow"><span class="ok">'+x[0]+'</span><span>'+esc(x[1])+'</span></div>').join('')}
 function renderSpect(){const b=$('#spectbox');const l=state&&state.spect||[];if(!state||state.phase==='lobby'||!l.length){b.hidden=true;return}b.hidden=false;b.innerHTML='<h2>Зрители · '+l.length+'</h2><div class="lrow"><span>'+l.map(x=>esc(x.name)+(x.online?'':' (нет связи)')).join(', ')+'</span></div>'}
 /* ---- итоги партии ---- */
-let sumClosed=false;
+let sumClosed=false,kickArm=null,kickUntil=0;
 function places(){const S=state.stats||{out:[]};const outOrder=S.out.map(o=>o.id);const alivePl=state.players.filter(p=>!p.out).sort((a,b)=>(b.id===state.winner)-(a.id===state.winner)||capital(b)-capital(a));
  const outPl=[...outOrder].reverse().map(id=>P(id)).filter(Boolean);return alivePl.concat(outPl.filter(p=>!alivePl.includes(p)))}
 function chartSVG(){const H=(state.stats&&state.stats.hist)||[];if(H.length<2)return'';const W=640,Ht=240,L=56,Rm=96,T=14,B=28;
@@ -1624,13 +1669,14 @@ function nominations(){const S=state.stats;if(!S)return'';const top=(k,min)=>{le
 function renderSummary(){const box=$('#summary');if(!state||state.phase!=='over'||sumClosed){box.innerHTML='';return}
  const w=P(state.winner),pl=places(),S=state.stats||{out:[]};
  box.innerHTML='<div class="mbg"><div class="modal sum"><div class="sumh" style="--c:'+w.color+'"><span class="ava xl">'+aniSVG(w.an)+'</span><div><small>Итоги партии · '+(state.round||1)+' '+plural(state.round||1,'круг','круга','кругов')+'</small><h2>'+esc(w.name)+' победил!</h2><p>Главный бизнесмен района · капитал '+fmt(capital(w))+'</p></div></div>'+
-  '<div class="mb"><div class="sumgrid"><div><h3>Места</h3><ol class="places">'+pl.map((p,k)=>{const o=S.out.find(x=>x.id===p.id);return '<li style="--c:'+p.color+'"><span class="plc">'+(k+1)+'</span><span class="ava sm">'+aniSVG(p.an)+'</span><span class="pnm2">'+esc(p.name)+'</span><span class="pv">'+(p.out?'банкрот · '+(o?o.round+'-й круг':''):fmt(capital(p)))+'</span></li>'}).join('')+'</ol></div>'+
+  '<div class="mb"><div class="sumgrid"><div><h3>Места</h3><ol class="places">'+pl.map((p,k)=>{const o=S.out.find(x=>x.id===p.id);return '<li style="--c:'+p.color+'"><span class="plc">'+(k+1)+'</span><span class="ava sm">'+aniSVG(p.an)+'</span><span class="pnm2">'+esc(p.name)+'</span><span class="pv">'+(p.out?(p.kicked?'выгнан':'банкрот')+' · '+(o?o.round+'-й круг':''):fmt(capital(p)))+'</span></li>'}).join('')+'</ol></div>'+
   '<div><h3>Капитал по кругам</h3>'+chartSVG()+'</div></div><h3>Номинации</h3><div class="noms">'+nominations()+'</div>'+
   '<div class="btns">'+(net.role==='host'?UB('restart','Сыграть ещё раз','big'):'')+UB('sumclose','Посмотреть поле','ghost')+'</div></div></div></div>'}
 function renderOpts(){const b=$('#optbox');if(!state||state.phase==='lobby'){b.hidden=true;return}b.hidden=false;b.innerHTML=optSummary()}
 function renderHostBox(){const box=$('#hostbox');if(net.role!=='host'||!state||state.phase==='lobby'){box.hidden=true;return}box.hidden=false;
  let h='<h2>Хозяин комнаты</h2><div class="btns lb">'+UB('save','Скачать сохранение','ghost sbtn')+'</div>';
  const offl=state.players.filter(p=>!p.online&&!p.out&&p.id!==state.hostId);
+ state.players.filter(p=>p.bot&&!p.out).forEach(p=>{const arm=kickArm===p.id&&Date.now()<kickUntil;h+='<div class="lrow"><span class="pn">'+esc(p.name)+' — играет бот</span>'+UB('kick',arm?'Точно выгнать?':'Выгнать из игры',arm?'sbtn kickarm':'ghost sbtn',' data-p="'+esc(p.id)+'"')+'</div>'});
  offl.filter(p=>!p.bot).forEach(p=>{h+='<div class="lrow"><span class="pn">'+esc(p.name)+' без связи</span>'+UB('botify','Заменить ботом','ghost sbtn',' data-p="'+esc(p.id)+'"')+'</div>'});
  (state.spect||[]).forEach(w=>{h+='<div class="lrow"><span class="pn">Зритель '+esc(w.name)+(w.online?'':' (нет связи)')+'</span></div>'+(offl.length?'<div class="btns lb">'+offl.map(p=>UB('transfer','Отдать место «'+p.name+'»','ghost sbtn',' data-seat="'+esc(p.id)+'" data-pid="'+esc(w.pid)+'"')).join('')+'</div>':'')});
  box.innerHTML=h}
@@ -1687,7 +1733,7 @@ function tileList(p,side){const sel=side==='give'?tb.give:tb.get,l=ownedBy(p.id)
   return '<button class="tile'+(on?' on':'')+'" data-a="tpick" data-side="'+side+'" data-i="'+i+'"'+(built?' disabled title="На цвете есть постройки"':'')+' style="--g:'+(c.g?G[c.g]:c.type==='rail'?'#4a3a30':'#7f8c8d')+'">'+icon(i,'tic')+
    '<span class="tn">'+esc(c.name)+'</span><span class="tp">'+(built?'есть постройки':pr.m?'залог · '+fmt(mortVal(i)):fmt(c.price))+'</span>'+(on?'<span class="tck">✓</span>':'')+'</button>'}).join('')+'</div>'}
 function moneyRow(p,side){const v=side==='give'?tb.gm:tb.tm,max=Math.max(0,free(p));
- return '<div class="mrow"><span class="mv">'+fmt(v)+'</span>'+[100,500,1000].map(x=>'<button class="btn ghost sbtn" data-a="tmoney" data-side="'+side+'" data-v="'+x+'">+'+x.toLocaleString('ru-RU')+'</button>').join('')+
+ return '<div class="mrow"><span class="mv">'+fmt(v)+'</span>'+[100,-100,500,-500,1000,-1000].map(x=>'<button class="btn '+(x>0?'ghost':'ghost neg2')+' sbtn" data-a="tmoney" data-side="'+side+'" data-v="'+x+'"'+((x<0&&v<-x&&v===0)?' disabled':'')+'>'+(x>0?'+':'−')+Math.abs(x).toLocaleString('ru-RU')+'</button>').join('')+
   (v?'<button class="btn ghost sbtn" data-a="tmoney" data-side="'+side+'" data-v="0">Сброс</button>':'')+'<span class="mmax">из '+fmt(max)+'</span></div>'}
 function cardsRow(p,side){if(!p.cards.length)return'';const v=side==='give'?tb.gc:tb.tc;
  return '<div class="mrow"><span>Карточка «Выйти от тёщи»</span>'+[...Array(p.cards.length+1).keys()].map(n=>'<button class="btn '+(v===n?'alt':'ghost')+' sbtn" data-a="tcards" data-side="'+side+'" data-v="'+n+'">'+n+'</button>').join('')+'</div>'}
@@ -1733,8 +1779,8 @@ function renderWait(){const host=state.players.find(p=>p.id===state.hostId),isH=
   '<div class="plist">'+state.players.map(p=>'<div class="prow">'+chipHTML(p)+'<span class="pn">'+esc(p.name)+(p.pid===me.pid?' (ты)':'')+' <small>'+esc(aniName(p.an))+'</small></span>'+(p.id===state.hostId?'<span class="tag">хозяин</span>':'')+(p.online?'':'<span class="tag">нет связи</span>')+'</div>').join('')+'</div>'+
   '<h2 class="sub">Выбери свою фигурку</h2><div class="picker">'+ANIMALS.map(an=>{const ow=state.players.find(q=>q.an===an.k),mine=ow&&ow.pid===me.pid,col=ow?ow.color:'#6b4a3a';
    return '<button class="pick'+(mine?' on':'')+'" data-cmd="'+esc(JSON.stringify({t:'pick',k:an.k}))+'"'+(ow&&!mine?' disabled':'')+' style="--c:'+col+'"><span class="chip big">'+aniSVG(an.k)+'</span><b>'+an.n+'</b><small>'+(ow?esc(mine?'ты':ow.name):'свободно')+'</small></button>'}).join('')+'</div>'+
-  '<h2 class="sub">Настройки партии</h2>'+(isH?'<div class="row presets">'+B({t:'opt',preset:'quick'},'Быстрая партия: 10 тыс., поздняя игра с 8-го круга, 45 мин','alt sbtn',true)+B({t:'opt',preset:'normal'},'Обычная партия','ghost sbtn',true)+'</div><p class="mutp">Цифры у вариантов — сколько игроков за них проголосовали.</p>':'<p class="mutp">Нажми на вариант, чтобы проголосовать. Хозяин видит голоса и решает.</p>')+'<div class="opts">'+
-  '<div class="ogrp"><h3>Деньги</h3>'+tog('money','Стартовый капитал',[[10000,'10 000'],[15000,'15 000'],[20000,'20 000'],[25000,'25 000']])+tog('salary','Зарплата за Старт',[[1000,'1 000'],[2000,'2 000'],[3000,'3 000']])+tog('goDouble','Встал ровно на Старт — зарплата ×2',[[true,'Вкл'],[false,'Выкл']])+tog('late','Поздняя игра: Старт отнимает 2 000 ₸',[[0,'Выкл'],[8,'с 8-го круга'],[10,'с 10-го'],[15,'с 15-го'],[20,'с 20-го']])+tog('loan','Займ «До зарплаты»',[[true,'Вкл'],[false,'Выкл']])+tog('pot','Лавочка копит штрафы',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
+  '<h2 class="sub">Настройки партии</h2>'+(isH?'<div class="row presets">'+B({t:'opt',preset:'quick'},'Быстрая партия: 10 тыс., поздняя игра через 25 мин, всего 45 мин','alt sbtn',true)+B({t:'opt',preset:'normal'},'Обычная партия','ghost sbtn',true)+'</div><p class="mutp">Цифры у вариантов — сколько игроков за них проголосовали.</p>':'<p class="mutp">Нажми на вариант, чтобы проголосовать. Хозяин видит голоса и решает.</p>')+'<div class="opts">'+
+  '<div class="ogrp"><h3>Деньги</h3>'+tog('money','Стартовый капитал',[[10000,'10 000'],[15000,'15 000'],[20000,'20 000'],[25000,'25 000']])+tog('salary','Зарплата за Старт',[[1000,'1 000'],[2000,'2 000'],[3000,'3 000']])+tog('goDouble','Встал ровно на Старт — зарплата ×2',[[true,'Вкл'],[false,'Выкл']])+tog('late','Поздняя игра: Старт отнимает 2 000 ₸',[[0,'Выкл'],[20,'через 20 мин'],[25,'25 мин'],[30,'30 мин'],[40,'40 мин'],[60,'60 мин']])+tog('loan','Займ «До зарплаты»',[[true,'Вкл'],[false,'Выкл']])+tog('pot','Лавочка копит штрафы',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
   '<div class="ogrp"><h3>Время</h3>'+tog('timer','Таймер на каждое действие',[[0,'Выкл'],[60,'1 мин'],[120,'2 мин'],[180,'3 мин']])+tog('tmo','Время вышло — банкротство',[[true,'Вкл'],[false,'Выкл']])+tog('limit','Длина партии (потом побеждает самый богатый)',[[0,'Без лимита'],[30,'30 мин'],[45,'45 мин'],[60,'60 мин'],[90,'90 мин']])+'</div>'+
   '<div class="ogrp"><h3>Правила</h3>'+tog('auction','Аукцион, если не купили',[[true,'Вкл'],[false,'Выкл']])+tog('trade','Обмены между игроками',[[true,'Вкл'],[false,'Выкл']])+tog('cards','Карточки «Шанс» и «Апашка»',[[true,'Вкл'],[false,'Выкл']])+tog('events','События в городе',[[true,'Вкл'],[false,'Выкл']])+tog('jailRent','Аренда, пока владелец у тёщи',[[true,'Берётся'],[false,'Не берётся']])+tog('build','Постройки за ход',[['one','Одна'],['many','Сколько угодно']])+tog('special','Особые клетки: свадьба в Той-хане, Караоке на дубле',[[true,'Вкл'],[false,'Выкл']])+tog('chaos','Режим «Хаос»: каждые 5 кругов новое правило',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
   (isH?'':'<p class="mutp">Настройки выбирает хозяин комнаты.</p>')+'</div>'+
@@ -1801,7 +1847,7 @@ document.addEventListener('click',e=>{
   case 'tclose':tb=null;$('#tradeModal').innerHTML='';break;
   case 'tsend':if(tb){send(tbCmd());tb=null;$('#tradeModal').innerHTML=''}break;
   case 'tpick':{const set=el.dataset.side==='give'?tb.give:tb.get;set.has(i)?set.delete(i):set.add(i);renderTrade();break}
-  case 'tmoney':{const k=el.dataset.side==='give'?'gm':'tm',v=+el.dataset.v,p=el.dataset.side==='give'?mySeat():P(tb.to);tb[k]=v?Math.min(tb[k]+v,Math.max(0,floor10(free(p)))):0;renderTrade();break}
+  case 'tmoney':{const k=el.dataset.side==='give'?'gm':'tm',v=+el.dataset.v,p=el.dataset.side==='give'?mySeat():P(tb.to);tb[k]=v?Math.max(0,Math.min(tb[k]+v,Math.max(0,floor10(free(p))))):0;renderTrade();break}
   case 'tcards':tb[el.dataset.side==='give'?'gc':'tc']=+el.dataset.v;renderTrade();break;
   case 'tto':if(tb&&el.dataset.p!==tb.to){tb.to=el.dataset.p;tb.get=new Set();tb.tm=0;tb.tc=0;renderTrade()}break;
   case 'counter':{const tr=state.trades.find(x=>x.id===el.dataset.id);if(!tr)break;send({t:'tradeans',id:tr.id,ok:false});
@@ -1821,6 +1867,7 @@ document.addEventListener('click',e=>{
   case 'sumclose':sumClosed=true;renderSummary();break;
   case 'sumopen':sumClosed=false;renderSummary();break;
   case 'botify':hostLocal({t:'botify',who:el.dataset.p});break;
+  case 'kick':{const id=el.dataset.p;if(kickArm===id&&Date.now()<kickUntil){kickArm=null;hostLocal({t:'kick',who:id})}else{kickArm=id;kickUntil=Date.now()+4000;renderHostBox();setTimeout(()=>{if(kickArm===id){kickArm=null;renderHostBox()}},4100)}break}
   case 'playme':send({t:'play'});break;
   case 'plhl':showOwner(el.dataset.p,true);if(innerWidth<980)scrollTo({top:0,behavior:'smooth'});break}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal=null;tb=null;$('#tradeModal').innerHTML='';if(state)renderModal()}});
