@@ -795,8 +795,8 @@ body[data-skin=retro] .c-jail{background:#e2c49a}
 .tmap summary small{display:block;font:500 12px Rubik,sans-serif;color:#8a6d50;letter-spacing:0;margin:2px 0 0 18px}
 .qlegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:#5a3a22;margin:10px 0 6px}
 .qlegend span{display:flex;align-items:center;gap:5px}
-.lg{width:13px;height:13px;border-radius:4px;background:color-mix(in srgb,var(--o) 55%,#fff);border:1px solid #0003;display:inline-block}
-.lg.oth{background:#ece4f5}.lg.free{background:#fff;border-style:dashed}
+.qlg{width:13px;height:13px;border-radius:4px;background:color-mix(in srgb,var(--o) 55%,#fff);border:1px solid #0003;display:inline-block}
+.qlg.oth{background:#ece4f5}.qlg.free{background:#fff;border-style:dashed}
 .qrow{padding:6px 0;border-top:1px solid #0000000f}
 .qh{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#2a1a12;margin-bottom:5px;flex-wrap:wrap}
 .qh i{width:22px;height:10px;border-radius:3px;background:var(--g)}
@@ -818,6 +818,39 @@ body[data-skin=retro] .c-jail{background:#e2c49a}
 .qc.qget .qw{color:#1d7a3e;font-weight:800}
 @media(max-width:900px){.tmap{position:static;max-height:none}}
 .modal.tin{max-width:560px}.modal.tin .tres{margin:0}
+
+.ev{color:#2a1a12}.ev p{color:#3b2414}
+/* ===== v8: простой обмен ===== */
+.modal.trade.tr3{max-width:820px}
+.tr3 .mh{position:relative;padding-right:64px}
+.tx3{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#2a1a12;font:700 18px Rubik,sans-serif;cursor:pointer;box-shadow:0 2px 6px #0003}
+.tc3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ts3{display:grid;gap:8px;align-content:start;border-radius:14px;padding:10px;border:2px solid}
+.ts3.give{border-color:#f2b4a6;background:#fff6f2}.ts3.get{border-color:#a9dcb8;background:#f2fbf4}
+.ts3 h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.ts3 h3 span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.give h3 span{background:#d63a1e}.get h3 span{background:#1d8a45}
+.ts3 .tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.tm2{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:8px}
+.tm2 .tml{font-weight:700;font-size:13.5px;margin-right:2px}
+.tm2 .btn.sbtn{min-width:0;padding:5px 9px;min-height:34px;font-size:13px}
+.tm2 .tmv{font:800 17px Unbounded,Rubik,sans-serif;min-width:78px;text-align:center;color:#9a7a60}
+.give .tm2 .tmv.on{color:#c0341a}.get .tm2 .tmv.on{color:#1d7a3e}
+.tm2 small{flex-basis:100%;font-size:12px;color:#8a6d50}
+.tmore{display:grid;gap:8px;margin-top:10px}
+.tmore details{background:#fff;border-radius:12px;padding:8px 12px;border:1.5px solid #e6d5b4}
+.tmore summary{cursor:pointer;font-weight:700;font-size:14px;color:#2a1a12}
+.tmore .frow{margin-top:8px}
+.tmore .tmap{position:static;max-height:none;border:1.5px solid #e6d5b4;padding:8px 12px}
+.tres3{margin-top:10px;background:#fff;border-radius:14px;padding:10px 14px;display:grid;gap:6px;font-size:14.5px;line-height:1.4}
+.tres3>.get>span{color:#1d7a3e;font-weight:800}.tres3>.give>span{color:#c0341a;font-weight:800}
+.tres3 .nil{color:#9a7a60}
+.verd{font-weight:800;font-size:16px;padding:6px 10px;border-radius:10px;background:#f7efe0}
+.verd.pos{background:#e3f6e9;color:#1d6b38}.verd.neg{background:#ffe9e2;color:#b3381c}
+.verd small{font-weight:500;font-size:12px;color:#6a4a32}
+@media(max-width:640px){.tc3{grid-template-columns:1fr}}
+.tm2{flex-wrap:wrap;row-gap:2px}.tm2 .btn.sbtn{padding:4px 8px;min-height:32px;font-size:12.5px}.tm2 .tmv{min-width:66px;font-size:16px}
+@media(max-width:400px){.tm2 .tml{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -901,7 +934,7 @@ body[data-skin=retro] .c-jail{background:#e2c49a}
 <script>
 const COLORS=['#e63946','#1f7ae0','#2a9d4b','#e9a800','#8e44c9','#0fa3a3'];
 const G={br:'#8a5530',lb:'#5fbde6',pk:'#e45d9f',or:'#f28a1e',rd:'#d8302a',ye:'#f2c81b',gr:'#2c9a52',db:'#2b49b3'};
-const HC={br:500,lb:500,pk:1000,or:1000,rd:1500,ye:1500,gr:2000,db:2000};
+const HC={br:300,lb:300,pk:600,or:600,rd:900,ye:900,gr:1200,db:1200};/* домики на 40% дешевле */
 const S=(name,g,price,rent)=>({type:'street',name,g,price,rent});
 const C=[
  {type:'go',name:'Старт'},
@@ -911,7 +944,7 @@ const C=[
  {type:'tax',name:'Налог на понты',amount:2000},
  {type:'rail',name:'Маршрутка №1',price:2000},
  S('Сочный лаваш','lb',1000,[100,300,900,2700,4000,5500]),
- {type:'chance',name:'Шанс'},
+ {type:'chance',name:'Событие'},
  S('Шаурма 24/7','lb',1000,[100,300,900,2700,4000,5500]),
  S('Самса из тандыра','lb',1200,[120,400,1000,3000,4500,6000]),
  {type:'jail',name:'У тёщи'},
@@ -926,7 +959,7 @@ const C=[
  S('Караоке «Голосище»','or',2000,[200,800,2200,6000,8000,10000]),
  {type:'park',name:'Лавочка у подъезда'},
  S('Барбершоп «Борода»','rd',2200,[220,900,2500,7000,8750,10500]),
- {type:'chance',name:'Шанс'},
+ {type:'chance',name:'Событие'},
  S('Шиномонтаж 24','rd',2200,[220,900,2500,7000,8750,10500]),
  S('Автомойка «Блеск»','rd',2400,[240,1000,3000,7500,9250,11000]),
  {type:'rail',name:'Такси «Шеф, гони»',price:2000},
@@ -940,11 +973,13 @@ const C=[
  {type:'chest',name:'Конверт от апашки'},
  S('ТРЦ «Мега-Пупер»','gr',3200,[320,1500,4500,10000,12000,14000]),
  {type:'rail',name:'Электричка',price:2000},
- {type:'chance',name:'Шанс'},
+ {type:'chance',name:'Событие'},
  S('Особняк блогера','db',3500,[350,1750,5000,11000,13000,15000]),
  {type:'tax',name:'Штраф за парковку',amount:1000},
  S('Крипто-офис «Пирамида»','db',4000,[500,2000,6000,14000,17000,20000])
 ];
+/* экономика v9: аренда заведений ×1,5 */
+C.forEach(c=>{if(c.type==='street')c.rent=c.rent.map(v=>Math.round(v*1.5/10)*10)});
 const CH=[
  {t:'Нашёл 1 000 ₸ в старой куртке.',a:'money',v:1000},
  {t:'Таксист повёз «короткой дорогой» через всю окраину. Ты снова на Старте.',a:'goto',v:0},
@@ -992,7 +1027,8 @@ const CITY=[
 ];
 
 /* ===== Донерполия: правила по ТЗ v2. Исполняются только у хозяина; клиенты используют помощники для отрисовки и причин. ===== */
-const LATE_FEE=2000,START_MONEY=15000,GO_PAY=2000,JAIL_FEE=500,LOAN_FEE=0.2,LOAN_RATE=0.1,LOAN_MAX=12000;
+const MONO=3;/* весь цвет без домиков: аренда ×3 */
+const LATE_FEE=2000,START_MONEY=12000,GO_PAY=2000,JAIL_FEE=500,LOAN_FEE=0.2,LOAN_RATE=0.1,LOAN_MAX=12000;
 const AUTO_END=2200,BUY_T=30000,END_T=15000,AUC_T=15000,AUC_EXT=8000,TRADE_T=30000,RESUME_MIN=15000;
 let state=null,NOWV=Date.now();
 const now=()=>NOWV;
@@ -1004,7 +1040,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 
 function newState(){return{v:2,version:0,phase:'lobby',players:[],turn:0,turnId:0,step:null,props:{},dice:[3,4],rollId:0,lastSum:7,dbl:0,extra:false,
  pending:null,auction:null,obl:[],trades:[],city:null,pot:0,log:[],event:null,lastCell:null,winner:null,tmr:null,decks:null,
- opt:{special:true,chaos:false,late:40,timer:120,pot:true,events:true,loan:false,tmo:true,money:15000,salary:2000,goDouble:false,auction:true,trade:true,cards:true,jailRent:true,build:'one',limit:0,goals:true},savedAt:0}}
+ opt:{special:true,chaos:false,late:30,infl:true,timer:120,pot:true,events:true,loan:false,tmo:true,money:12000,salary:2000,goDouble:false,auction:true,trade:true,cards:true,jailRent:true,build:'one',limit:0,goals:true},savedAt:0}}
 const P=id=>state.players.find(p=>p.id===id);
 const cur=()=>state.players[state.turn];
 const alive=()=>state.players.filter(p=>!p.out);
@@ -1029,10 +1065,10 @@ function canBuild(pid,i){const c=C[i],pr=own(i);if(!c||c.type!=='street'||!pr||p
 function canSell(pid,i){const c=C[i],pr=own(i);if(!c||c.type!=='street'||!pr||pr.o!==pid||pr.h<=0)return false;return pr.h===Math.max(...levels(c.g))}
 function canMort(pid,i){const pr=own(i);return!!pr&&pr.o===pid&&!pr.m&&!groupBuilt(i)}
 function canUnmort(pid,i){const pr=own(i);return!!pr&&pr.o===pid&&pr.m}
-const OPT_VALUES={timer:[0,60,120,180],late:[0,20,25,30,40,60],money:[10000,15000,20000,25000],salary:[1000,2000,3000],limit:[0,30,45,60,90],build:['one','many'],
- pot:[true,false],events:[true,false],loan:[true,false],tmo:[true,false],goDouble:[true,false],auction:[true,false],trade:[true,false],cards:[true,false],jailRent:[true,false],special:[true,false],chaos:[true,false],goals:[true,false]};
+const OPT_VALUES={timer:[0,60,120,180],late:[0,20,25,30,40,60],money:[10000,12000,15000,20000],salary:[1000,2000,3000],limit:[0,30,45,60,90],build:['one','many'],
+ pot:[true,false],events:[true,false],loan:[true,false],tmo:[true,false],goDouble:[true,false],auction:[true,false],trade:[true,false],cards:[true,false],jailRent:[true,false],special:[true,false],chaos:[true,false],goals:[true,false],infl:[true,false]};
 function optVal(k,v){const L=OPT_VALUES[k];if(!L)return undefined;if(typeof L[0]==='boolean')v=v===true||v==='true'||v===1||v==='1';else if(typeof L[0]==='number')v=+v;return L.includes(v)?v:undefined}
-const PRESETS={quick:{money:10000,late:25,limit:45,timer:60,goDouble:false},normal:{money:15000,late:40,limit:0,timer:120,goDouble:false}};
+const PRESETS={quick:{money:10000,late:20,limit:45,timer:60,goDouble:false},normal:{money:12000,late:30,limit:0,timer:120,goDouble:false}};
 const MORT_LIMIT=8,RAIL=[400,800,1500,3000],UTIL=[60,150];
 const utilK=pid=>UTIL[countType(pid,'util')===2?1:0];
 const mortAge=i=>{const pr=own(i);return pr&&pr.m?Math.max(0,(state.round||1)-(pr.mR||state.round||1)):0};
@@ -1041,10 +1077,10 @@ function rentMult(i){const e=state.city&&state.city.k,c=C[i];
  if(e==='fest')return 2;if(e==='crisis')return .5;if(e==='sanep'&&['br','lb','pk'].includes(c.g))return 0;
  if(e==='roads'&&c.type==='rail')return 0;if(e==='wedding'&&c.g==='ye')return 3;return 1}
 function baseRent(i,sum){const c=C[i],pr=own(i);if(!pr||pr.m)return 0;
- if(c.type==='street')return pr.h>0?c.rent[pr.h]:c.rent[0]*(hasMono(pr.o,c.g)?2:1);
+ if(c.type==='street')return pr.h>0?c.rent[pr.h]:c.rent[0]*(hasMono(pr.o,c.g)?MONO:1);
  if(c.type==='rail')return RAIL[countType(pr.o,'rail')-1];
  if(c.type==='util')return(sum||7)*utilK(pr.o);return 0}
-function rentOf(i,sum){let m=rentMult(i);const pr=own(i);if(m>1&&pr&&C[i].type==='street'&&pr.h>0)m=1;if(chaosK()==='rent2'&&pr&&!(C[i].type==='street'&&pr.h>0))m*=2;return round10(baseRent(i,sum)*m)}
+function rentOf(i,sum){let m=rentMult(i)*(state.infl||1);const pr=own(i);if(m>1&&pr&&C[i].type==='street'&&pr.h>0)m=1;if(chaosK()==='rent2'&&pr&&!(C[i].type==='street'&&pr.h>0))m*=2;return round10(baseRent(i,sum)*m)}
 const taxOf=c=>chaosK()==='notax'?0:c.amount*(state.city&&state.city.k==='taxes'?2:1);
 const chaosK=()=>state.chaos&&state.chaos.k;
 const salary=()=>state.city&&state.city.k==='delay'?0:(state.opt.salary||GO_PAY)*(chaosK()==='salary2'?2:1);
@@ -1116,7 +1152,7 @@ function startGame(){
  state.players.forEach(p=>{delete p.builtTurn;delete p.tradeTurn;delete p.tradeRound;delete p.tradeCnt});
  state.players.forEach(p=>Object.assign(p,{pos:0,money:SM,jail:false,jt:0,cards:[],loan:0,out:false}));
  Object.assign(state,{phase:'play',turn:0,turnId:0,props:{},pending:null,auction:null,obl:[],trades:[],city:null,pot:0,event:null,lastCell:null,winner:null,
-  round:1,free:[],goals:null,lastCity:null,chaos:null,lastChaos:null,votes:{},decks:{ch:shuffle(CH.map((_,i)=>i)),cs:shuffle(CS.map((_,i)=>i))},endsAt:state.opt.limit?now()+state.opt.limit*60000:0,startedAt:now(),lateLogged:false});
+  round:1,infl:1,free:[],goals:null,lastCity:null,chaos:null,lastChaos:null,votes:{},decks:{ch:shuffle(CH.map((_,i)=>i)),cs:shuffle(CS.map((_,i)=>i))},endsAt:state.opt.limit?now()+state.opt.limit*60000:0,startedAt:now(),lateLogged:false});
  state.stats=null;state.players.forEach(p=>{st(p.id);p.bot=false;delete p.offSince});state.log=[];log('Игра началась! У всех по '+fmt(SM)+'.','good');assignGoals();if(state.goals)log('Каждый получил тайную цель. Выполнишь — бонус '+fmt(GOAL_PRIZE)+'.','turn');startTurn();snapHist()}
 function capital(p){let v=p.money-(p.loan||0);ownedBy(p.id).forEach(i=>{const pr=own(i);v+=pr.m?mortVal(i):C[i].price;if(C[i].type==='street')v+=pr.h*HC[C[i].g]});return v}
 function finishByTime(){snapHist();const best=alive().map(p=>[p,capital(p)]).sort((a,b)=>b[1]-a[1]);const w=best[0][0];
@@ -1146,6 +1182,9 @@ function newRound(){snapHist();state.round=(state.round||1)+1;if(state.free)stat
 function nextTurn(){if(alive().length<=1)return;let n=state.turn;do{n=(n+1)%state.players.length}while(state.players[n].out);if(n<=state.turn)newRound();state.turn=n;startTurn()}
 function nextAliveAfter(id){const i=state.players.findIndex(p=>p.id===id);for(let k=1;k<=state.players.length;k++){const q=state.players[(i+k)%state.players.length];if(!q.out&&q.id!==id)return q}return null}
 const lateAt=()=>state.opt.late&&state.startedAt?state.startedAt+state.opt.late*60000:0;
+/* рост цен: с поздней игры аренда растёт на INFL_STEP каждые INFL_EVERY минут */
+const INFL_STEP=0.5,INFL_EVERY=5,INFL_MAX=3;
+function updInfl(){const la=lateAt();if(state.opt.infl===false||!la||now()<la)return false;const k=Math.min(INFL_MAX,Math.round((1+INFL_STEP*(1+Math.floor((now()-la)/(INFL_EVERY*60000))))*100)/100);if(k===(state.infl||1))return false;state.infl=k;log('Цены растут! Вся аренда теперь ×'+String(k).replace('.',',')+'.','bad');ev('Цены растут!','Аренда теперь ×'+String(k).replace('.',',')+' от обычной. Дальше будет только дороже.','#d63a1e');return true}
 const lateGame=()=>!!lateAt()&&now()>=lateAt();
 function passStart(p){st(p.id).start++;if(lateGame()){log(p.name+' проходит Старт в поздней игре: −'+fmt(LATE_FEE),'bad');charge(p,LATE_FEE,{k:'bank'},'поздний Старт')}
  else{const g=salary();p.money+=g;log(p.name+' проходит Старт'+(g?': +'+fmt(g):', но зарплату задержали'),g?'good':'')}
@@ -1170,14 +1209,14 @@ function land(p,depth){
    guests.forEach(q=>charge(q,200,{k:'p',id:o.id},'подарок на свадьбу'))}
   return}
  if(c.type==='tax'){const t=taxOf(c);ev(c.name,p.name+' платит '+fmt(t)+(state.opt.pot?'. Деньги ушли на Лавочку.':'.'));charge(p,t,potTo(),c.name);return}
- if((c.type==='chance'||c.type==='chest')&&!state.opt.cards){ev(c.type==='chance'?'Шанс':'Апашка','Карточки в этой партии выключены.');return}
+ if((c.type==='chance'||c.type==='chest')&&!state.opt.cards){ev(c.type==='chance'?'Событие':'Апашка','Карточки в этой партии выключены.');return}
  if(c.type==='chance')return card(p,'ch',depth);
  if(c.type==='chest')return card(p,'cs',depth);
  if(c.type==='gojail'){ev('Тёща зовёт!',p.name+' идёт к тёще на ужин.');toJail(p);return}
  if(c.type==='park'&&state.opt.pot){if(state.pot>0){log(p.name+' забирает с Лавочки '+fmt(state.pot)+'!','good');ev('Лавочка у подъезда',p.name+' нашёл под лавочкой '+fmt(state.pot)+'!');p.money+=state.pot;state.pot=0}else ev('Лавочка у подъезда','Пусто. Только семечки.')}}
 function card(p,deck,depth){
  const q=state.decks[deck],idx=q.shift(),k=(deck==='ch'?CH:CS)[idx];
- ev(deck==='ch'?'Шанс':'Конверт от апашки',k.t,deck==='ch'?'#d63a1e':'#e45d9f');log(p.name+': '+k.t);if(state.trail&&cur()===p)state.trail.push({k:'card',deck,t:k.t});
+ ev(deck==='ch'?'Событие':'Конверт от апашки',k.t,deck==='ch'?'#d63a1e':'#e45d9f');log(p.name+': '+k.t);if(state.trail&&cur()===p)state.trail.push({k:'card',deck,t:k.t});
  if(k.a==='free'){p.cards.push({deck,idx});return}
  q.push(idx);
  switch(k.a){
@@ -1201,9 +1240,15 @@ function doRoll(p){
 function declineBuy(i){state.pending=null;log('«'+C[i].name+'» остаётся свободным.');state.event=null;state.step='move';flow()}
 function startAuction(i){if(!state.opt.auction)return declineBuy(i);state.pending=null;state.auction={cell:i,bid:0,by:null,ends:now()+AUC_T};state.step='auction';state.tmr=null;
  log('«'+C[i].name+'» уходит на аукцион!','turn');ev('Аукцион','Торгуются все! «'+C[i].name+'» достанется тому, кто больше даст.','#8e44c9')}
+/* распродажа заведений банкрота: по одному аукциону между ходами */
+function nextBkAuction(){if(!state.aq||!state.aq.length||state.auction||state.phase!=='play'||state.step!=='pre')return false;
+ while(state.aq.length&&own(state.aq[0]))state.aq.shift();if(!state.aq.length)return false;const i=state.aq.shift();const prev=state.tmr&&state.tmr.ends?Math.max(10000,state.tmr.ends-now()):0;
+ state.auction={cell:i,bid:0,by:null,ends:now()+AUC_T,bk:true,prevTmr:prev};state.step='auction';state.tmr=null;
+ log('Распродажа имущества банкрота: «'+C[i].name+'» на аукционе (цена '+fmt(C[i].price)+').','turn');ev('Распродажа','Имущество банкрота: «'+C[i].name+'» уходит с молотка. Ставки от 100 ₸!','#8e44c9');return true}
 function endAuction(){const a=state.auction;state.auction=null;const c=C[a.cell],w=a.by&&P(a.by);
  if(w&&!w.out&&w.money>=a.bid&&!own(a.cell)){w.money-=a.bid;state.props[a.cell]={o:w.id,h:0,m:false};st(w.id).auc++;{const S=state.stats;if(!S.maxDeal||a.bid>S.maxDeal.amt)S.maxDeal={amt:a.bid,who:w.id,cell:a.cell,kind:'auction'}}log(w.name+' выигрывает аукцион: «'+c.name+'» за '+fmt(a.bid),'good');ev('Продано!',w.name+' забирает «'+c.name+'» за '+fmt(a.bid)+'.',w.color)}
  else{log('На «'+c.name+'» никто не позарился.');ev('Аукцион','На «'+c.name+'» никто не позарился. Заведение остаётся свободным.')}
+ if(a.bk){state.step='pre';if(a.prevTmr)setTimer(a.prevTmr);else setTimer(T());return}
  state.step='move';flow()}
 
 /* ---- автопогашение и банкротство ---- */
@@ -1223,6 +1268,7 @@ function bankrupt(p){
  const cash=Math.max(0,p.money);p.money=0;
  const heir=null;/* имущество банкрота всегда возвращается банку */
  if(state.free)state.free=state.free.filter(x=>x.p!==p.id&&x.o!==p.id);
+ if(state.opt.auction)state.aq=(state.aq||[]).concat(ownedBy(p.id));
  if(heir){heir.money+=cash;
   ownedBy(p.id).forEach(i=>{own(i).o=heir.id;if(own(i).m)charge(heir,mortFee(i),{k:'bank'},'10% за заложенное «'+C[i].name+'»')});
   p.cards.forEach(c=>heir.cards.push(c));p.cards=[];
@@ -1287,7 +1333,7 @@ function botStep(t){/* один шаг бота за вызов */
 function botTick(t){if(state.phase!=='play')return false;let ch=false;
  state.players.forEach(p=>{if(p.out)return;if(p.online===false){if(!p.offSince)p.offSince=t;if(!p.bot&&t-p.offSince>=BOT_AFTER){p.bot=true;ch=true;log(p.name+': без связи 2 минуты — ходит бот, пока игрок не вернётся.','turn')}}else if(p.offSince||p.bot){delete p.offSince;if(p.bot){p.bot=false;ch=true;log(p.name+': снова в игре — бот уходит.','good')}}});
  if(t<(state.botNext||0))return ch;if(botStep(t)){state.botNext=t+BOT_DELAY;ch=true}return ch}
-function tick(t){NOWV=t;if(state.phase!=='play')return false;let ch=botTick(t);if(state.phase!=='play')return true;if(checkGoals())ch=true;
+function tick(t){NOWV=t;if(state.phase!=='play')return false;let ch=botTick(t);if(state.phase!=='play')return true;if(checkGoals())ch=true;if(updInfl())ch=true;if(nextBkAuction())ch=true;
  if(state.step==='post'&&!state.extra&&!state.auction&&state.autoEnd&&t>=state.autoEnd&&!turnObl().length&&!state.trades.some(x=>x.from===cur().id)){state.autoEnd=0;nextTurn();return true}
  if(state.auction){if(t>=state.auction.ends){endAuction();ch=true}else return false}
  const nt=state.trades.length;cleanTrades();if(state.trades.length!==nt)ch=true;
@@ -1300,7 +1346,8 @@ function shiftTimers(t){/* восстановление: время просто
  const d=t-(state.savedAt||t);const sh=x=>x?Math.max(x+d,t+RESUME_MIN):x;
  if(state.tmr)state.tmr.ends=sh(state.tmr.ends);if(state.auction)state.auction.ends=sh(state.auction.ends);
  state.obl.forEach(o=>o.ends=sh(o.ends));state.trades.forEach(x=>x.ends=sh(x.ends));
- if(d>0){if(state.startedAt)state.startedAt+=d;if(state.endsAt)state.endsAt+=d}}
+ if(state.autoEnd)state.autoEnd+=d;
+ if(d){if(state.startedAt)state.startedAt+=d;if(state.endsAt)state.endsAt+=d}}
 
 /* ---- команды ---- */
 function act(pid,a,t){NOWV=t||Date.now();try{const r=act_(pid,a||{});if(!r)checkGoals();return r}catch(e){console.error(e);return'Ошибка: '+e.message}}
@@ -1620,7 +1667,9 @@ async function takeOver(){const st=state,seat=mySeat();if(!seat||net.taking)retu
  state=st;state.hostId=seat.id;state.epoch=uid();state.gen=(state.gen||0)+1;seat.online=true;seat.sess=me.sess;seat.lastSeen=Date.now();
  if(old&&old.online!==false){old.online=false;old.offSince=old.offSince||lost}
  state.players.forEach(p=>{if(p!==seat&&p.online)p.lastSeen=Date.now()});
- if(state.phase==='play'){state.savedAt=lost;shiftTimers(Date.now())}
+ /* время хозяина → наше: часы на устройствах могут отличаться */
+ const off=net.offset||0;state.players.forEach(p=>{if(p.offSince)p.offSince-=off});
+ if(state.phase==='play'){state.savedAt=lost+off;shiftTimers(Date.now())}
  log((old?old.name:'Хозяин')+' пропал — комнату теперь ведёт '+seat.name+'. Игра продолжается.','turn');
  net.taking=false;net.lastLoop=Date.now();setStatus('ok');commit();toast('Хозяин пропал — теперь игру ведёшь ты. Лучше не сворачивай вкладку.',9000)}
 const PHASE_CMDS=['roll','buy','auction','end','bid','payjail','usecard'];
@@ -1714,7 +1763,7 @@ function send(cmd){
  if(!net.cl||!net.cl.connected)return toast('Нет связи с сервером, подожди секунду');
  if(hostLost())return toast('Хозяин отключился — игра на паузе');
  sendSigned(cmd)}
-const hostLost=()=>net.role==='client'&&!!state&&(net.hostOff||Date.now()-net.lastHost>15000);
+const hostLost=()=>net.role==='client'&&!!state&&(net.hostOff||Date.now()-net.lastHost>10000);
 const mySpect=()=>state&&(state.spect||[]).find(x=>x.pid===me.pid);
 const mySeat=()=>state&&state.players.find(p=>p.pid===me.pid);
 const myTabActive=()=>{const s=mySeat();return!s||net.role==='host'||!s.sess||s.sess===me.sess};
@@ -1738,7 +1787,6 @@ function renderPrefs(){const b=$('#prefs');if(!prefsOpen){b.innerHTML='';return}
  const ob=(a,v,on,label)=>'<button class="btn '+(on?'alt':'ghost')+' sbtn" data-a="'+a+'" data-v="'+v+'">'+label+'</button>';
  b.innerHTML='<div class="mbg sheet" data-a="prefsclose"><div class="modal prefs"><div class="mh" style="--g:#f2a20c"><h2>Звук и вид</h2><p>Меняется только у тебя на этом устройстве</p></div><div class="mb">'+
   row('Звук',ob('pmute',0,!muted,'Вкл')+ob('pmute',1,muted,'Выкл'))+
-  row('Ведущий',ob('phost','text',PREF.host==='text','Текстом')+ob('phost','voice',PREF.host==='voice','Голосом')+ob('phost','off',PREF.host==='off','Выкл'),'Ведущий шутит, когда кто-то покупает, строит, банкротится или едет к тёще.'+(PREF.host==='voice'&&!('speechSynthesis' in window)?' Этот браузер не умеет говорить — будет только текст.':''))+
   row('Вид поля','<div class="skins">'+SKINS.map(k=>'<button class="skin'+(PREF.skin===k[0]?' on':'')+'" data-a="pskin" data-v="'+k[0]+'"><span class="sw2" style="--a:'+k[2]+';--b:'+k[3]+'"></span><span>'+k[1]+'</span></button>').join('')+'</div>')+
   row('Подсказки для новичков',ob('ptips',1,PREF.tips,'Вкл')+ob('ptips',0,!PREF.tips,'Выкл')+(PREF.tips?'<button class="btn ghost sbtn" data-a="ptipsreset">Показать все заново</button>':''))+
   '<div class="btns">'+UB('prefsclose','Готово','')+'</div></div></div></div>'}
@@ -1760,7 +1808,7 @@ const HOSTL=[
  [/^(.+?) бросает \d и \d — дубль/,['Дубль у {1}! Кубики сегодня за него.','{1} выбрасывает дубль — ещё бросок!']],
  [/^(.+?) платит .+? ₸ (.+?) \(аренда/,['{1} платит {2}. Бизнес есть бизнес.','Касса у {2} звенит — {1} платит аренду.','{1} отдаёт деньги {2}. Ничего личного.']]];
 let hostN=null,hostAt=0;
-function hostVoice(){if(!state||state.phase!=='play'){hostN=state?state.logN||0:null;return}const n=state.logN||0;if(hostN==null||n<hostN){hostN=n;return}if(n===hostN)return;
+function hostVoice(){return;if(!state||state.phase!=='play'){hostN=state?state.logN||0:null;return}const n=state.logN||0;if(hostN==null||n<hostN){hostN=n;return}if(n===hostN)return;
  const fresh=state.log.filter(l=>l.n>hostN&&l.k!=='chat');hostN=n;if(PREF.host==='off'||!fresh.length)return;
  let best=null;for(const [re,ph] of HOSTL){for(const l of fresh){const m=l.text.match(re);if(m){best=[m,ph];break}}if(best)break}
  if(!best)return;const t=Date.now();if(t-hostAt<2500&&!/банкрот|тайную/.test(best[0][0]))return;hostAt=t;
@@ -1777,12 +1825,12 @@ const TIPS={
  roll:'Твой ход! Нажми «Бросить кубики» — фишка пройдёт столько клеток, сколько выпало. Выпал дубль — бросаешь ещё раз.',
  buy:'Свободное заведение! Купи его — и каждый, кто сюда встанет, будет платить тебе аренду. Не купишь — начнётся аукцион.',
  auc:'Аукцион: делай ставки кнопками. Кто поставил больше всех к концу таймера, тот и забирает заведение.',
- set:'Ты собрал весь цвет! Аренда теперь ×2. Нажми на своё заведение, чтобы построить домик — аренда вырастет ещё сильнее.',
+ set:'Ты собрал весь цвет! Аренда теперь ×3. Нажми на своё заведение, чтобы построить домик — аренда вырастет ещё сильнее.',
  debt:'Не хватает денег. Нажми на своё заведение на поле и заложи его или продай домик. Не расплатишься вовремя — банкротство.',
  jail:'Ты у тёщи. Можно откупиться, показать карточку «Выйти от тёщи» или попробовать выбросить дубль.',
  trade:'Можно меняться: кнопка «Обмен» у игрока в списке. Отдавай заведения и деньги или договорись не платить друг другу аренду.',
  goal:'У тебя есть тайная цель — она под твоей карточкой в списке игроков. Другие её не видят. Выполнишь — бонус 1 500 ₸.',
- cell:'Пока ходят другие, нажми на любую клетку поля: там видно владельца и аренду, а на «Шансе» и «Апашке» — все карты, которые могут выпасть.'};
+ cell:'Пока ходят другие, нажми на любую клетку поля: там видно владельца и аренду, а на «Событии» и «Апашке» — все карты, которые могут выпасть.'};
 let tipsSeen=(()=>{try{return JSON.parse(store.get('dp_tipsSeen')||'[]')}catch(e){return[]}})(),lastTip=null;
 function saveTips(){store.set('dp_tipsSeen',JSON.stringify(tipsSeen))}
 function tipKey(){const s=mySeat();if(!PREF.tips||!s||s.out||!state||state.phase!=='play')return null;const mine=cur()===s,ok=k=>!tipsSeen.includes(k);
@@ -1846,10 +1894,10 @@ function cellHTML(i){
  const kf=n=>n<1000?n+' ₸':(Math.round(n/100)/10).toString().replace('.',',')+'к ₸';
  const rentTxt=pr?(pr.m?'залог':c.type==='util'?'×'+(utilK(pr.o)):kf(rentOf(i,7))):'';
  const price=c.price?(o?'<div class="pr ow" title="Владелец '+esc(o.name)+'. Аренда сейчас: '+(pr.m?'нет (залог)':c.type==='util'?'кубики × '+(utilK(pr.o)):fmt(rentOf(i,7)))+'">'+aniSVG(o.an)+'<span>'+rentTxt+'</span></div>':'<div class="pr">'+fmt(c.price)+'</div>'):'';
- if(c.type==='street'){let hs='';if(pr&&pr.h===5)hs='<span class="hotel">★<b>отель</b></span>';else if(pr&&pr.h)hs='<span class="star">'+'★'.repeat(pr.h)+'</span>';else if(pr&&hasMono(pr.o,c.g))hs='<span class="x2">×2</span>';
+ if(c.type==='street'){let hs='';if(pr&&pr.h===5)hs='<span class="hotel">★<b>отель</b></span>';else if(pr&&pr.h)hs='<span class="star">'+'★'.repeat(pr.h)+'</span>';else if(pr&&hasMono(pr.o,c.g))hs='<span class="x2">×'+MONO+'</span>';
   inner='<div class="strip" style="background:'+G[c.g]+'">'+hs+'</div>'+icon(i)+'<div class="tx">'+nm(shortName(i))+price+'</div>'}
  else if(c.type==='rail'||c.type==='util')inner=icon(i)+'<div class="tx">'+nm(shortName(i))+price+'</div>';
- else if(c.type==='chance')inner=icon(i)+'<div class="tx">'+nm('Шанс')+'</div>';
+ else if(c.type==='chance')inner=icon(i)+'<div class="tx">'+nm('Событие')+'</div>';
  else if(c.type==='chest')inner=icon(i)+'<div class="tx">'+nm('Апашка')+'</div>';
  else if(c.type==='tax')inner=icon(i)+'<div class="tx">'+nm(shortName(i))+'<div class="pr">−'+fmt(taxOf(c))+'</div></div>';
  else{cls+=' corner c-'+c.type;const sub={go:'+2 000 ₸',jail:'или в гостях',park:state.opt.pot?(state.pot?fmt(state.pot):'копит штрафы'):'',gojail:'без зарплаты'}[c.type];
@@ -1860,7 +1908,7 @@ function cellHTML(i){
 function dieHTML(v,k){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v]||[];let s='';for(let k=0;k<9;k++)s+='<i'+(on.includes(k)?' class="on"':'')+'></i>';return '<div class="die'+(v===1?' d1':'')+' dk'+(k||0)+'">'+s+'</div>'}
 function oblLine(o){return esc(o.why)+': '+fmt(o.amt)+' → '+esc(o.to.k==='p'?P(o.to.id).name:o.to.k==='pot'?'Лавочка':o.to.k==='multi'?'другие игроки':'банк')}
 function stepIdx(){const st=state.step;return st==='pre'?0:st==='post'?2:1}
-function evIcon(){const e=state.event;if(!e)return'';if(e.title==='Шанс')return icon(7,'evi');if(e.title==='Конверт от апашки')return icon(2,'evi');
+function evIcon(){const e=state.event;if(!e)return'';if(e.title==='Событие')return icon(7,'evi');if(e.title==='Конверт от апашки')return icon(2,'evi');
  if(['Аренда','Куплено!','Продано!','Аукцион'].includes(e.title)&&state.lastCell!=null&&C[state.lastCell].price)return icon(state.lastCell,'evi');
  if(/Тёща|тёщи|дубл/i.test(e.title))return icon(10,'evi');if(/Лавочка/.test(e.title))return icon(20,'evi');if(state.lastCell!=null&&C[state.lastCell].price&&e.title===C[state.lastCell].name)return icon(state.lastCell,'evi');return''}
 function buyCard(i,s,other){const c=C[i],set=setOf(i),mineN=set.filter(j=>own(j)&&own(j).o===s.id).length,others=set.filter(j=>own(j)&&own(j).o!==s.id).map(j=>P(own(j).o).name);
@@ -1869,7 +1917,7 @@ function buyCard(i,s,other){const c=C[i],set=setOf(i),mineN=set.filter(j=>own(j)
 function trailHTML(){const t=state.trail;if(!t||!t.length)return'';const parts=[];
  t.forEach(x=>{if(x.k==='roll')parts.push('<span class="tr-roll">'+IC.dice+x.a+' + '+x.b+' = '+(x.a+x.b)+'</span><span class="tr-cell">'+esc(shortName(x.from).replace(/\u00ad/g,''))+'</span>');
   else if(x.k==='cell')parts.push('<span class="tr-cell">'+esc(shortName(x.i).replace(/\u00ad/g,''))+'</span>');
-  else if(x.k==='card')parts.push('<span class="tr-card" title="'+esc(x.t)+'">'+(x.deck==='ch'?'Шанс':'Апашка')+': «'+esc(x.t.replace(/[.!]$/,'').slice(0,60))+'»</span>');
+  else if(x.k==='card')parts.push('<span class="tr-card" title="'+esc(x.t)+'">'+(x.deck==='ch'?'Событие':'Апашка')+': «'+esc(x.t.replace(/[.!]$/,'').slice(0,60))+'»</span>');
   else if(x.k==='jail')parts.push('<span class="tr-jail">к тёще</span>')});
  return '<div class="trail">'+parts.join('<i>→</i>')+'</div>'}
 function actionsHTML(){return tipHTML()+actionsHTML0()}
@@ -1910,7 +1958,7 @@ function actionsHTML0(){
  if(state.chaos)h+='<div class="city chaos"><b>Хаос: '+esc(state.chaos.t)+'</b> '+esc(state.chaos.d)+' <span>до '+state.chaos.until+'-го круга</span></div>';
  if(state.city)h+='<div class="city"><b>'+esc(state.city.t)+'</b> '+esc(state.city.d.replace(' до конца круга',''))+' <span>до хода '+esc((P(state.city.owner)||{}).name||'')+'</span></div>';
  {const la=lateAt(),lt=!!la&&nowS()>=la,el=state.startedAt?Math.max(0,Math.floor((nowS()-state.startedAt)/60000))+1:0;
-  h+='<div class="round'+(lt?' late':'')+'">Круг <b>'+(state.round||1)+'</b>'+(el?' · '+el+'-я мин.':'')+(lt?' · <span>Старт отнимает '+fmt(LATE_FEE)+' (с '+state.opt.late+'-й мин.)</span>':la?' · поздняя игра через <b data-glim="'+la+'"><b></b></b>':'')+'</div>'}
+  h+='<div class="round'+(lt?' late':'')+'">Круг <b>'+(state.round||1)+'</b>'+(el?' · '+el+'-я мин.':'')+(lt?' · <span>Старт отнимает '+fmt(LATE_FEE)+(state.infl>1?', аренда ×'+String(state.infl).replace('.',','):'')+'</span>':la?' · поздняя игра через <b data-glim="'+la+'"><b></b></b>':'')+'</div>'}
  if(state.endsAt)h+='<div class="glim" data-glim="'+state.endsAt+'">До конца партии: <b></b></div>';
  if(state.opt.pot&&state.pot)h+='<div class="pot">'+icon(20,'poti')+'На Лавочке: <b>'+fmt(state.pot)+'</b></div>';
  return h}
@@ -1941,8 +1989,11 @@ function placeTokens(){document.querySelectorAll('#board .toks').forEach(x=>x.re
  const by={};state.players.forEach(p=>{const v=vis[p.id];if(v!=null&&!p.out)(by[v]=by[v]||[]).push(p)});
  Object.keys(by).forEach(i=>{const cell=document.querySelector('#board .cell[data-i="'+i+'"]');if(!cell)return;const d=document.createElement('div');d.className='toks';
   d.innerHTML=by[i].map(p=>chipHTML(p,'tok'+(s&&p.id===s.id?' me':'')+(state.phase==='play'&&cur()===p?' cur':'')+(moving.has(p.id)?' hop':''))).join('');cell.appendChild(d)})}
-function tickTimers(){document.querySelectorAll('[data-left]').forEach(el=>{el.textContent=Math.max(0,Math.ceil((+el.dataset.left-nowS())/1000))+' с'});document.querySelectorAll('[data-glim]').forEach(el=>{const l=Math.max(0,+el.dataset.glim-nowS());const m=Math.floor(l/60000),sec=Math.floor(l%60000/1000);el.querySelector('b').textContent=m+':'+String(sec).padStart(2,'0')});document.querySelectorAll('[data-end]').forEach(el=>{const left=Math.max(0,+el.dataset.end-nowS()),tot=+el.dataset.tot||1;
- const paused=hostLost()||(net.role==='host'&&net.offline);const t=el.querySelector('.tt');if(t)t.textContent=paused?'пауза':Math.ceil(left/1000)+' с';
+/* пока от хозяина нет вестей больше 5 с — время на экране стоит */
+const hostLag=()=>net.role==='client'&&!!state&&(net.hostOff||Date.now()-net.lastHost>5000);
+const viewNow=()=>hostLag()?net.lastHost+net.offset:nowS();
+function tickTimers(){document.querySelectorAll('[data-left]').forEach(el=>{el.textContent=Math.max(0,Math.ceil((+el.dataset.left-viewNow())/1000))+' с'});document.querySelectorAll('[data-glim]').forEach(el=>{const l=Math.max(0,+el.dataset.glim-viewNow());const m=Math.floor(l/60000),sec=Math.floor(l%60000/1000);el.querySelector('b').textContent=m+':'+String(sec).padStart(2,'0')});document.querySelectorAll('[data-end]').forEach(el=>{const left=Math.max(0,+el.dataset.end-viewNow()),tot=+el.dataset.tot||1;
+ const paused=hostLag()||(net.role==='host'&&net.offline);const t=el.querySelector('.tt');if(t)t.textContent=paused?'пауза':Math.ceil(left/1000)+' с';
  const b=el.querySelector('.tb');if(b)b.style.width=Math.min(100,left/tot*100)+'%';el.classList.toggle('low',left<10000)})}
 setInterval(tickTimers,250);
 
@@ -1952,7 +2003,7 @@ const SETS=['br','lb','pk','or','rd','ye','gr','db','rail','util'];
 function setsHTML(p){let h='';SETS.forEach(g=>{const cells=g==='rail'||g==='util'?C.map((c,i)=>c.type===g?i:-1).filter(i=>i>=0):groupCells(g);
   const mineN=cells.filter(i=>own(i)&&own(i).o===p.id);if(!mineN.length)return;const full=mineN.length===cells.length;
   h+='<span class="pset'+(full?' full':'')+'" style="--g:'+(G[g]||(g==='rail'?'#6b5a4e':'#7f8c8d'))+'" title="'+(full?'Весь набор':mineN.length+' из '+cells.length)+'">'+
-   cells.map(i=>{const pr=own(i),m=pr&&pr.o===p.id;return '<i data-a="cell" data-i="'+i+'" class="'+(m?'on':'')+(m&&pr.m?' m':'')+'" title="'+esc(C[i].name)+'">'+(m&&pr.h?(pr.h===5?'★':pr.h):'')+'</i>'}).join('')+(full&&g!=='rail'&&g!=='util'?'<b>×2</b>':'')+'</span>'});return h}
+   cells.map(i=>{const pr=own(i),m=pr&&pr.o===p.id;return '<i data-a="cell" data-i="'+i+'" class="'+(m?'on':'')+(m&&pr.m?' m':'')+'" title="'+esc(C[i].name)+'">'+(m&&pr.h?(pr.h===5?'★':pr.h):'')+'</i>'}).join('')+(full&&g!=='rail'&&g!=='util'?'<b>×'+MONO+'</b>':'')+'</span>'});return h}
 const lastMoney={},deltas={};
 function trackMoney(){if(!state||state.phase!=='play')return;state.players.forEach(p=>{const was=lastMoney[p.id];lastMoney[p.id]=p.money;if(was==null||was===p.money)return;
  const dd=deltas[p.id];const keep=dd&&Date.now()<dd.until;deltas[p.id]={d:(keep?dd.d:0)+p.money-was,start:Date.now(),until:Date.now()+3500}})}
@@ -1984,7 +2035,7 @@ function optSummary(){const o=state.opt,L=[];
  if(o.late)L.push(['Поздняя игра','через '+o.late+' мин после начала Старт отнимает '+fmt(LATE_FEE)]);
  L.push(['Таймер',o.timer?o.timer/60+' мин'+(o.tmo?', потом банкротство':', потом автоход'):'выключен']);
  if(o.limit)L.push(['Партия',o.limit+' мин, потом побеждает самый богатый']);
- const on=[],off=[];[['auction','аукцион'],['trade','обмены'],['goals','тайные цели'],['cards','карточки'],['events','события'],['pot','Лавочка'],['loan','займ']].forEach(([k,n])=>(o[k]?on:off).push(n));
+ const on=[],off=[];[['auction','аукцион'],['trade','обмены'],['goals','тайные цели'],['infl','рост цен'],['cards','карточки'],['events','события'],['pot','Лавочка'],['loan','займ']].forEach(([k,n])=>(o[k]?on:off).push(n));
  if(on.length)L.push(['Включено',on.join(', ')]);if(off.length)L.push(['Выключено',off.join(', ')]);
  L.push(['Постройки',o.build==='many'?'сколько угодно в свой ход':'одна за ход, только в свой ход']);
  if(!o.jailRent)L.push(['У тёщи','аренду не получаешь']);
@@ -2046,7 +2097,7 @@ function renderLog(){const el=$('#log'),atBottom=el.scrollHeight-el.scrollTop-el
  if(atBottom||!renderLog.done){el.scrollTop=el.scrollHeight;renderLog.done=true}}
 /* ---- карточка клетки и окна ---- */
 function rentRows(i){const c=C[i],pr=state.props[i],h=pr?pr.h:-1,mult=rentMult(i);let rows=[];
- if(c.type==='street'){const mono=pr&&hasMono(pr.o,c.g);rows=[['Аренда',c.rent[0],h===0&&!mono],['Весь цвет у одного',c.rent[0]*2,h===0&&mono],['1 домик',c.rent[1],h===1],['2 домика',c.rent[2],h===2],['3 домика',c.rent[3],h===3],['4 домика',c.rent[4],h===4],['Отель',c.rent[5],h===5]]}
+ if(c.type==='street'){const mono=pr&&hasMono(pr.o,c.g);rows=[['Аренда',c.rent[0],h===0&&!mono],['Весь цвет у одного',c.rent[0]*MONO,h===0&&mono],['1 домик',c.rent[1],h===1],['2 домика',c.rent[2],h===2],['3 домика',c.rent[3],h===3],['4 домика',c.rent[4],h===4],['Отель',c.rent[5],h===5]]}
  else if(c.type==='rail'){const n=pr?countType(pr.o,'rail'):0;rows=[1,2,3,4].map(k=>[k+' '+plural(k,'транспорт','транспорта','транспорта')+' у владельца',RAIL[k-1],n===k])}
  else{const n=pr?countType(pr.o,'util'):0;rows=[['Одно предприятие: кубики ×'+UTIL[0],null,n===1],['Оба предприятия: кубики ×'+UTIL[1],null,n===2]]}
  return '<table class="rt">'+rows.map(r=>'<tr class="'+(r[2]?'now':'')+'"><td>'+r[0]+'</td><td>'+(r[1]!=null?fmt(r[1]):'')+'</td></tr>').join('')+'</table>'+(mult!==1&&state.city?'<div class="cityn">Сейчас «'+esc(state.city.t)+'»: аренда ×'+String(mult).replace('.',',')+'</div>':'')}
@@ -2061,7 +2112,7 @@ function renderModal(){
    '<div class="trl give"><span>Ты отдаёшь '+esc(f.name)+':</span><div>'+tDesc(gt.cells,gt.money,gt.cards,gt.free,'ты не берёшь с '+esc(f.name)+' аренду')+'</div></div>'+
    '<div class="trn"><div><small>Деньги после обмена</small><b class="'+(net>0?'pos':net<0?'neg':'')+'">'+(net>0?'+':net<0?'−':'')+fmt(Math.abs(net))+'</b><small>'+(net>0?'тебе заплатят':net<0?'ты заплатишь':'без доплат')+(fee?' (вкл. 10% банку за залог '+fmt(fee)+')':'')+'</small></div>'+
    '<div><small>По цене всего</small><b class="'+(diff>0?'pos':diff<0?'neg':'')+'">'+(diff>0?'+':diff<0?'−':'')+fmt(Math.abs(diff))+'</b><small>'+(diff>0?'ты в плюсе':diff<0?'ты в минусе':'поровну')+': получаешь на '+fmt(vIn)+', отдаёшь на '+fmt(vOut)+'</small></div></div>'+
-   (mineC.length?'<div class="tgood">Ты соберёшь весь '+mineC.map(g=>GN[g]).join(' и ')+' цвет — аренда ×2 и можно строить.</div>':'')+
+   (mineC.length?'<div class="tgood">Ты соберёшь весь '+mineC.map(g=>GN[g]).join(' и ')+' цвет — аренда ×3 и можно строить.</div>':'')+
    (theirC.length?'<div class="twarn">'+esc(f.name)+' соберёт весь '+theirC.map(g=>GN[g]).join(' и ')+' цвет.</div>':'')+'</div>'+
    '<div class="tnote">Ответь в течение <b data-left="'+inc.ends+'"></b>, иначе предложение отменится.</div>'+
    '<div class="btns">'+B({t:'tradeans',id:inc.id,ok:true},'Согласен')+B({t:'tradeans',id:inc.id,ok:false},'Отказаться','ghost',true)+'</div>'+reasonsHTML()+'</div></div></div>';tickTimers();return}
@@ -2100,7 +2151,7 @@ function infoHTML(i){const c=C[i],o=state.opt,L=[],now=[];let title=c.name||'',c
   state.players.filter(p=>p.jail&&!p.out).forEach(p=>now.push('<span class="pchip" style="--c:'+p.color+'">'+chipHTML(p,'chip sm')+esc(p.name)+' · попыток '+(p.jt||0)+' из 3</span>'))}
  else if(c.type==='gojail'){title='Тёща зовёт!';col='#d63a1e';
   row('bad','Встал сюда — сразу едешь <b>к тёще</b>. Старт не проходишь, зарплату не получаешь.');
-  row('bad','К тёще также отправляют <b>три дубля подряд</b> и некоторые карты «Шанс» и «Апашка».')}
+  row('bad','К тёще также отправляют <b>три дубля подряд</b> и некоторые карты «Событие» и «Апашка».')}
  else if(c.type==='park'){title='Лавочка у подъезда';col='#2f9e55';
   if(o.pot){row('good','Сюда копятся все штрафы и налоги. Кто встанет на Лавочку — <b>забирает всё</b>.');row('move','Сейчас на Лавочке: <b>'+fmt(state.pot||0)+'</b>.')}
   else row('move','Просто посидеть на лавочке. Ничего не происходит.')}
@@ -2110,7 +2161,7 @@ function infoHTML(i){const c=C[i],o=state.opt,L=[],now=[];let title=c.name||'',c
  else return'';
  return '<div class="mbg sheet" data-a="close"><div class="modal"><div class="mh" style="--g:'+col+'">'+ic+'<h2>'+esc(title)+'</h2><p>Что тут происходит</p></div><div class="mb"><div class="cinfo">'+L.join('')+'</div>'+
   (now.length?'<div class="cnow">'+now.join('')+'</div>':'')+'<div class="btns">'+UB('close','Закрыть','ghost')+'</div></div></div></div>'}
-/* ---- что может выпасть из «Шанса» и «Апашки» ---- */
+/* ---- что может выпасть из «Событий» и «Апашки» ---- */
 function cardInfo(k){const n=v=>fmt(Math.abs(v));
  switch(k.a){case 'money':return k.v>0?['good','+'+n(k.v)]:['bad','−'+n(k.v)];
   case 'goto':return k.v===0?['good','На Старт, +зарплата']:['move','Едешь в «'+C[k.v].name+'»'];
@@ -2124,7 +2175,7 @@ function deckHTML(deck){const L=deck==='ch'?CH:CS,isCh=deck==='ch',col=isCh?'#d6
  const cnt=x=>rows.filter(r=>r.kind===x).length,inDeck=L.length-Object.keys(held).length;
  const grp=(x,title)=>{const r=rows.filter(q=>q.kind===x);return r.length?'<h3 class="dkh '+x+'">'+title+' · '+r.length+'</h3><div class="dkl">'+r.map(q=>{const h=held[q.idx];
   return '<div class="dk '+q.kind+(h?' held':'')+'"><b>'+esc(q.eff)+'</b><span>'+esc(q.k.t)+'</span>'+(h?'<small>Сейчас на руках у '+esc(h.name)+' — не выпадет, пока её не используют</small>':'')+'</div>'}).join('')+'</div>':''};
- return '<div class="mbg sheet" data-a="close"><div class="modal deckm"><div class="mh" style="--g:'+col+'">'+icon(isCh?7:2,'mic')+'<h2>'+(isCh?'Что может выпасть в «Шансе»':'Что может выпасть в «Апашке»')+'</h2><p>'+L.length+' карт, перемешаны в начале партии. Вытянутая карта уходит под низ колоды. Сейчас в колоде '+inDeck+'.</p></div><div class="mb">'+
+ return '<div class="mbg sheet" data-a="close"><div class="modal deckm"><div class="mh" style="--g:'+col+'">'+icon(isCh?7:2,'mic')+'<h2>'+(isCh?'Что может выпасть в «Событии»':'Что может выпасть в «Апашке»')+'</h2><p>'+L.length+' карт, перемешаны в начале партии. Вытянутая карта уходит под низ колоды. Сейчас в колоде '+inDeck+'.</p></div><div class="mb">'+
   '<div class="dkbar">'+[['good','Хорошее'],['move','Перемещение'],['bad','Плохое']].filter(x=>cnt(x[0])).map(x=>'<span class="'+x[0]+'" style="flex:'+cnt(x[0])+'">'+x[1]+' '+cnt(x[0])+'</span>').join('')+'</div>'+
   grp('good','Хорошее')+grp('move','Перемещение')+grp('bad','Плохое')+
   (state.chaos&&state.chaos.k==='notax'?'<div class="spinfo">Сейчас хаос «Амнистия»: штрафы по карточкам не берутся.</div>':'')+
@@ -2133,10 +2184,10 @@ function deckHTML(deck){const L=deck==='ch'?CH:CS,isCh=deck==='ch',col=isCh?'#d6
 let tb=null;
 function cellVal(i){return own(i)&&own(i).m?mortVal(i):C[i].price}
 function openTrade(pid,pre){const to=P(pid),s=mySeat();if(!to||!s||to.out)return;
- tb={to:pid,give:new Set(pre&&pre.give||[]),get:new Set(pre&&pre.get||[]),gm:pre&&pre.gm||0,tm:pre&&pre.tm||0,gc:pre&&pre.gc||0,tc:pre&&pre.tc||0,gf:pre&&pre.gf||0,tf:pre&&pre.tf||0,mapOpen:innerWidth>900};renderTrade()}
+ tb={to:pid,give:new Set(pre&&pre.give||[]),get:new Set(pre&&pre.get||[]),gm:pre&&pre.gm||0,tm:pre&&pre.tm||0,gc:pre&&pre.gc||0,tc:pre&&pre.tc||0,gf:pre&&pre.gf||0,tf:pre&&pre.tf||0,mapOpen:false};renderTrade()}
 function tbCmd(){return{t:'trade',to:tb.to,give:{cells:[...tb.give],money:tb.gm,cards:tb.gc,free:tb.gf||0},get:{cells:[...tb.get],money:tb.tm,cards:tb.tc,free:tb.tf||0}}}
 function freeRow(side){const v=side==='give'?tb.gf:tb.tf,to=P(tb.to);
- return '<div class="mrow frow"><span>'+'Сделка на аренду: '+(side==='give'?'ты не берёшь аренду с '+esc(to.name):esc(to.name)+' не берёт аренду с тебя')+'</span>'+FREE_VALUES.map(n=>'<button class="btn '+(v===n?'alt':'ghost')+' sbtn" data-a="tfree" data-side="'+side+'" data-v="'+n+'">'+(n?n+' '+plural(n,'круг','круга','кругов'):'нет')+'</button>').join('')+'</div>'}
+ return '<div class="mrow frow"><span>'+(side==='give'?'Ты не берёшь аренду с '+esc(to.name):esc(to.name)+' не берёт аренду с тебя')+'</span>'+FREE_VALUES.map(n=>'<button class="btn '+(v===n?'alt':'ghost')+' sbtn" data-a="tfree" data-side="'+side+'" data-v="'+n+'">'+(n?n+' '+plural(n,'круг','круга','кругов'):'нет')+'</button>').join('')+'</div>'}
 function tileList(p,side){const sel=side==='give'?tb.give:tb.get,l=ownedBy(p.id);
  if(!l.length)return '<div class="empty">Заведений нет</div>';
  return '<div class="tiles">'+l.map(i=>{const c=C[i],pr=own(i),built=groupBuilt(i),on=sel.has(i);
@@ -2160,36 +2211,33 @@ function tradeMap(s,to){/* все поля по цветам: кто владе�
    return '<button class="qc'+(o?' qo':'')+(side==='give'?' qme':side==='get'?' qhim':'')+(gv?' qgive':'')+(gt?' qget':'')+'"'+(o?' style="--o:'+o.color+'"':'')+(can?' data-a="tpick" data-side="'+side+'" data-i="'+i+'"':' disabled')+' title="'+esc(c.name)+'">'+
     icon(i,'qi')+'<span class="qn">'+esc(shortName(i))+'</span><span class="qw">'+(gv?'↑ отдаёшь':gt?'↓ получаешь':o?(o.id===s.id?'твоё':esc(o.name)):'свободно')+(pr&&pr.m?' · залог':'')+(pr&&pr.h?' · '+(pr.h===5?'отель':'★'.repeat(pr.h)):'')+'</span></button>'}).join('');
   return '<div class="qrow" style="--g:'+(G[g]||(g==='rail'?'#4a3a30':'#7f8c8d'))+'"><div class="qh"><i></i>'+GNAME[g]+note+'</div><div class="qcs">'+chips+'</div></div>'}).join('');
- return '<details class="tmap"'+(tb.mapOpen?' open':'')+'><summary>Все поля по цветам <small>кто чем владеет · нажми на своё или '+esc(to.name)+', чтобы добавить</small></summary><div class="qlegend"><span><b class="lg" style="--o:'+s.color+'"></b>твоё</span><span><b class="lg" style="--o:'+to.color+'"></b>'+esc(to.name)+'</span><span><b class="lg oth"></b>другие игроки</span><span><b class="lg free"></b>свободно</span></div>'+rows+'</details>'}
+ return '<div class="qlegend"><span><b class="qlg" style="--o:'+s.color+'"></b>твоё</span><span><b class="qlg" style="--o:'+to.color+'"></b>'+esc(to.name)+'</span><span><b class="qlg oth"></b>другие игроки</span><span><b class="qlg free"></b>свободно</span></div>'+rows}
 function tMoney(side,payer,getter){const k=side==='give'?'gm':'tm',v=tb[k],max=Math.max(0,floor10(free(payer)));
- return '<div class="tblk"><div class="tbh">Деньги: <b>'+(side==='give'?'ты платишь '+esc(getter.name):esc(payer.name)+' платит тебе')+'</b></div><div class="tmon"><span class="tmv'+(v?' on':'')+'">'+fmt(v)+'</span>'+
-  [-1000,-500,-100,100,500,1000].map(x=>'<button class="btn ghost sbtn'+(x<0?' neg2':'')+'" data-a="tmoney" data-side="'+side+'" data-v="'+x+'"'+((x<0&&!v)||(x>0&&v>=max)?' disabled':'')+'>'+(x>0?'+':'−')+Math.abs(x).toLocaleString('ru-RU')+'</button>').join('')+
-  (v?'<button class="btn ghost sbtn" data-a="tmoney" data-side="'+side+'" data-v="0">0</button>':'')+'</div><div class="tmax">У '+(side==='give'?'тебя':esc(payer.name))+' свободно '+fmt(max)+'</div></div>'}
-function tDesc(cells,money,cards,free,whoFree){const L=cells.map(i=>'«'+esc(C[i].name)+'» ('+fmt(cellVal(i))+')');if(money)L.push('<b>'+fmt(money)+'</b> деньгами');if(cards)L.push('карточку «Выйти от тёщи»'+(cards>1?' ×'+cards:''));if(free)L.push(whoFree+' '+free+' '+plural(free,'круг','круга','кругов'));return L.length?L.join(', '):'<span class="nil">ничего</span>'}
+ const bt=x=>'<button class="btn ghost sbtn" data-a="tmoney" data-side="'+side+'" data-v="'+x+'"'+((x<0&&!v)||(x>0&&v>=max)?' disabled':'')+'>'+(x>0?'+':'−')+Math.abs(x)+'</button>';
+ return '<div class="tm2"><span class="tml">Деньги</span>'+bt(-500)+bt(-100)+'<b class="tmv'+(v?' on':'')+'">'+fmt(v)+'</b>'+bt(100)+bt(500)+'<small>есть '+fmt(max)+'</small></div>'}
+function tDesc(cells,money,cards,free,whoFree){const L=cells.map(i=>'«'+esc(C[i].name)+'»');if(money)L.push('<b>'+fmt(money)+'</b>');if(cards)L.push('карточку «Выйти от тёщи»'+(cards>1?' ×'+cards:''));if(free)L.push(whoFree+' '+free+' '+plural(free,'круг','круга','кругов'));return L.length?L.join(', '):'<span class="nil">ничего</span>'}
 function renderTrade(){const box=$('#tradeModal');if(!tb||!state||state.phase!=='play'){box.innerHTML='';tb=null;return}
  const s=mySeat(),to=P(tb.to);if(!s||!to||to.out){box.innerHTML='';tb=null;return}
- const f=document.activeElement;if(f&&box.contains(f)&&f.tagName==='INPUT')return;
- const sc=box.querySelector('.modal')?box.querySelector('.modal').scrollTop:0;
+ const md0=box.querySelector('.modal'),sc=md0?md0.scrollTop:0;
  const give=[...tb.give],get=[...tb.get],vGive=give.reduce((a,i)=>a+cellVal(i),0)+tb.gm+tb.gc*500,vGet=get.reduce((a,i)=>a+cellVal(i),0)+tb.tm+tb.tc*500;
- const feeMe=tradeFees(get),feeThem=tradeFees(give),mine=completes(s.id,get,give),theirs=completes(to.id,give,get);
- const err=why(s.id,tbCmd());const others=alive().filter(p=>p.id!==s.id),net=tb.tm-tb.gm-feeMe,diff=vGet-vGive;
- const head=(p,txt,arrow)=>'<div class="tsh" style="--c:'+p.color+'">'+chipHTML(p,'chip sm')+'<span>'+txt+'</span><span class="tarr">'+arrow+'</span></div>';
- box.innerHTML='<div class="mbg sheet"><div class="modal trade tr2"><div class="mh" style="--g:'+to.color+'">'+chipHTML(to,'chip mic')+'<h2>Обмен с '+esc(to.name)+'</h2>'+
-  '<div class="tpl">'+others.map(p=>'<button class="pchip'+(p.id===tb.to?' on':'')+'" data-a="tto" data-p="'+esc(p.id)+'" style="--c:'+p.color+'">'+chipHTML(p,'chip sm')+esc(p.name)+'</button>').join('')+'</div></div>'+
-  '<div class="mb"><div class="tgrid">'+tradeMap(s,to)+'<div class="tcols2">'+
-  '<div class="tside2 give">'+head(s,'Ты отдаёшь → '+esc(to.name),'↑')+'<div class="tbh">Твои заведения</div>'+tileList(s,'give')+tMoney('give',s,to)+cardsRow(s,'give')+freeRow('give')+'</div>'+
-  '<div class="tside2 get">'+head(to,esc(to.name)+' отдаёт → тебе','↓')+'<div class="tbh">Заведения '+esc(to.name)+'</div>'+tileList(to,'get')+tMoney('get',to,s)+cardsRow(to,'get')+freeRow('get')+'</div></div></div>'+
-  '<div class="tres"><h3>Итог обмена</h3>'+
-  '<div class="trl give"><span>Ты отдаёшь '+esc(to.name)+':</span><div>'+tDesc(give,tb.gm,tb.gc,tb.gf,'не берёшь с '+esc(to.name)+' аренду')+'</div></div>'+
-  '<div class="trl get"><span>'+esc(to.name)+' отдаёт тебе:</span><div>'+tDesc(get,tb.tm,tb.tc,tb.tf,'не берёт с тебя аренду')+'</div></div>'+
-  '<div class="trn"><div><small>Деньги после обмена</small><b class="'+(net>0?'pos':net<0?'neg':'')+'">'+(net>0?'+':net<0?'−':'')+fmt(Math.abs(net))+'</b><small>'+(net>0?'тебе заплатят':net<0?'ты заплатишь':'без доплат')+(feeMe?' (вкл. 10% банку '+fmt(feeMe)+')':'')+'</small></div>'+
-  '<div><small>По цене всего</small><b class="'+(diff>0?'pos':diff<0?'neg':'')+'">'+(diff>0?'+':diff<0?'−':'')+fmt(Math.abs(diff))+'</b><small>'+(diff>0?'ты в плюсе':diff<0?'ты в минусе':'поровну')+': отдаёшь на '+fmt(vGive)+', получаешь на '+fmt(vGet)+'</small></div></div>'+
-  (mine.length?'<div class="tgood">Ты соберёшь весь '+mine.map(g=>GN[g]).join(' и ')+' цвет — аренда ×2 и можно строить.</div>':'')+
-  (theirs.length?'<div class="twarn">'+esc(to.name)+' соберёт весь '+theirs.map(g=>GN[g]).join(' и ')+' цвет.</div>':'')+
-  (feeThem?'<div class="tnote">'+esc(to.name)+' заплатит банку '+fmt(feeThem)+' за заложенное.</div>':'')+'</div>'+
-  (err?'<div class="why">'+esc(err)+'</div>':'')+
-  '<div class="btns">'+UB('tsend','Отправить предложение','',err?' disabled':'')+UB('tclose','Отмена','ghost')+'</div>'+
-  '<div class="tnote">Обменов в этом круге осталось: <b>'+tradesLeft(s)+' из '+TRADE_LIMIT+'</b>. Заведение нельзя отдать дешевле половины его цены. Заложенные считаются по сумме залога. Предложение действует 30 секунд, пока ждёшь — твой таймер на паузе.</div></div></div></div>';
+ const feeMe=tradeFees(get),mine=completes(s.id,get,give),theirs=completes(to.id,give,get);
+ const err=why(s.id,tbCmd());const others=alive().filter(p=>p.id!==s.id),diff=vGet-vGive,empty=!give.length&&!get.length&&!tb.gm&&!tb.tm&&!tb.gc&&!tb.tc&&!tb.gf&&!tb.tf;
+ box.innerHTML='<div class="mbg sheet" data-a="tclosebg"><div class="modal trade tr3"><div class="mh" style="--g:'+to.color+'"><button class="tx3" data-a="tclose" aria-label="Закрыть">✕</button><h2>Обмен с '+esc(to.name)+'</h2>'+
+  (others.length>1?'<div class="tpl">'+others.map(p=>'<button class="pchip'+(p.id===tb.to?' on':'')+'" data-a="tto" data-p="'+esc(p.id)+'" style="--c:'+p.color+'">'+chipHTML(p,'chip sm')+esc(p.name)+'</button>').join('')+'</div>':'')+'</div>'+
+  '<div class="mb"><div class="tc3">'+
+  '<div class="ts3 give"><h3><span>↑</span>Ты отдаёшь</h3>'+tileList(s,'give')+tMoney('give',s,to)+cardsRow(s,'give')+'</div>'+
+  '<div class="ts3 get"><h3><span>↓</span>Ты получаешь от '+esc(to.name)+'</h3>'+tileList(to,'get')+tMoney('get',to,s)+cardsRow(to,'get')+'</div></div>'+
+  '<div class="tmore"><details'+(tb.gf||tb.tf?' open':'')+'><summary>🤝 Сделка на аренду'+(tb.gf||tb.tf?' · выбрано':'')+'</summary>'+freeRow('give')+freeRow('get')+'</details>'+
+  '<details class="tmap"'+(tb.mapOpen?' open':'')+'><summary>🗺 Все поля по цветам</summary>'+tradeMap(s,to)+'</details></div>'+
+  (empty?'<div class="tnote">Выбери заведения или деньги с любой стороны.</div>':
+  '<div class="tres3"><div class="get"><span>Получаешь:</span> '+tDesc(get,tb.tm,tb.tc,tb.tf,'без аренды у '+esc(to.name)+' на')+'</div><div class="give"><span>Отдаёшь:</span> '+tDesc(give,tb.gm,tb.gc,tb.gf,'без аренды для '+esc(to.name)+' на')+'</div>'+
+   '<div class="verd '+(diff>0?'pos':diff<0?'neg':'')+'">'+(diff>0?'Ты в плюсе на '+fmt(diff):diff<0?'Ты в минусе на '+fmt(-diff):'Обмен по цене поровну')+' <small>(по цене заведений и деньгам)</small></div>'+
+   (feeMe?'<div class="tnote">За заложенное ты заплатишь банку 10%: '+fmt(feeMe)+'.</div>':'')+
+   (mine.length?'<div class="tgood">Ты соберёшь весь '+mine.map(g=>GN[g]).join(' и ')+' цвет!</div>':'')+
+   (theirs.length?'<div class="twarn">'+esc(to.name)+' соберёт весь '+theirs.map(g=>GN[g]).join(' и ')+' цвет.</div>':'')+'</div>')+
+  (err&&!empty?'<div class="why">'+esc(err)+'</div>':'')+
+  '<div class="btns">'+UB('tsend','Отправить','',err?' disabled':'')+UB('tclose','Отмена','ghost')+'</div>'+
+  '<div class="tnote">Осталось обменов в этом круге: '+tradesLeft(s)+' из '+TRADE_LIMIT+'. Заведение нельзя отдать дешевле половины цены.</div></div></div></div>';
  const md=box.querySelector('.modal');if(md)md.scrollTop=sc}
 
 function showSet(i){const set=setOf(i);const b=$('#board');b.classList.add('dimset');set.forEach(j=>{const el=b.querySelector('.cell[data-i="'+j+'"]');if(el){el.classList.add('hl');el.style.setProperty('--hl',C[i].g?G[C[i].g]:'#2a1a12')}});
@@ -2214,10 +2262,10 @@ function renderWait(){const host=state.players.find(p=>p.id===state.hostId),isH=
   '<div class="plist">'+state.players.map(p=>'<div class="pfrow">'+chipHTML(p)+'<span class="pn">'+esc(p.name)+(p.pid===me.pid?' (ты)':'')+' <small>'+esc(aniName(p.an))+'</small></span>'+(p.id===state.hostId?'<span class="tag">хозяин</span>':'')+(p.online?'':'<span class="tag">нет связи</span>')+'</div>').join('')+'</div>'+
   '<h2 class="sub">Выбери свою фигурку</h2><div class="picker">'+ANIMALS.map(an=>{const ow=state.players.find(q=>q.an===an.k),mine=ow&&ow.pid===me.pid,col=ow?ow.color:'#6b4a3a';
    return '<button class="pick'+(mine?' on':'')+'" data-cmd="'+esc(JSON.stringify({t:'pick',k:an.k}))+'"'+(ow&&!mine?' disabled':'')+' style="--c:'+col+'"><span class="chip big">'+aniSVG(an.k)+'</span><b>'+an.n+'</b><small>'+(ow?esc(mine?'ты':ow.name):'свободно')+'</small></button>'}).join('')+'</div>'+
-  '<h2 class="sub">Настройки партии</h2>'+(isH?'<div class="row presets">'+B({t:'opt',preset:'quick'},'Быстрая партия: 10 тыс., поздняя игра через 25 мин, всего 45 мин','alt sbtn',true)+B({t:'opt',preset:'normal'},'Обычная партия','ghost sbtn',true)+'</div><p class="mutp">Цифры у вариантов — сколько игроков за них проголосовали.</p>':'<p class="mutp">Нажми на вариант, чтобы проголосовать. Хозяин видит голоса и решает.</p>')+'<div class="opts">'+
-  '<div class="ogrp"><h3>Деньги</h3>'+tog('money','Стартовый капитал',[[10000,'10 000'],[15000,'15 000'],[20000,'20 000'],[25000,'25 000']])+tog('salary','Зарплата за Старт',[[1000,'1 000'],[2000,'2 000'],[3000,'3 000']])+tog('goDouble','Встал ровно на Старт — зарплата ×2',[[true,'Вкл'],[false,'Выкл']])+tog('late','Поздняя игра: Старт отнимает 2 000 ₸',[[0,'Выкл'],[20,'через 20 мин'],[25,'25 мин'],[30,'30 мин'],[40,'40 мин'],[60,'60 мин']])+tog('loan','Займ «До зарплаты»',[[true,'Вкл'],[false,'Выкл']])+tog('pot','Лавочка копит штрафы',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
+  '<h2 class="sub">Настройки партии</h2>'+(isH?'<div class="row presets">'+B({t:'opt',preset:'quick'},'Быстрая партия: 10 тыс., поздняя игра через 20 мин, всего 45 мин','alt sbtn',true)+B({t:'opt',preset:'normal'},'Обычная партия','ghost sbtn',true)+'</div><p class="mutp">Цифры у вариантов — сколько игроков за них проголосовали.</p>':'<p class="mutp">Нажми на вариант, чтобы проголосовать. Хозяин видит голоса и решает.</p>')+'<div class="opts">'+
+  '<div class="ogrp"><h3>Деньги</h3>'+tog('money','Стартовый капитал',[[10000,'10 000'],[12000,'12 000'],[15000,'15 000'],[20000,'20 000']])+tog('salary','Зарплата за Старт',[[1000,'1 000'],[2000,'2 000'],[3000,'3 000']])+tog('goDouble','Встал ровно на Старт — зарплата ×2',[[true,'Вкл'],[false,'Выкл']])+tog('late','Поздняя игра: Старт отнимает 2 000 ₸',[[0,'Выкл'],[20,'через 20 мин'],[25,'25 мин'],[30,'30 мин'],[40,'40 мин'],[60,'60 мин']])+tog('loan','Займ «До зарплаты»',[[true,'Вкл'],[false,'Выкл']])+tog('pot','Лавочка копит штрафы',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
   '<div class="ogrp"><h3>Время</h3>'+tog('timer','Таймер на каждое действие',[[0,'Выкл'],[60,'1 мин'],[120,'2 мин'],[180,'3 мин']])+tog('tmo','Время вышло — банкротство',[[true,'Вкл'],[false,'Выкл']])+tog('limit','Длина партии (потом побеждает самый богатый)',[[0,'Без лимита'],[30,'30 мин'],[45,'45 мин'],[60,'60 мин'],[90,'90 мин']])+'</div>'+
-  '<div class="ogrp"><h3>Правила</h3>'+tog('auction','Аукцион, если не купили',[[true,'Вкл'],[false,'Выкл']])+tog('trade','Обмены между игроками',[[true,'Вкл'],[false,'Выкл']])+tog('cards','Карточки «Шанс» и «Апашка»',[[true,'Вкл'],[false,'Выкл']])+tog('events','События в городе',[[true,'Вкл'],[false,'Выкл']])+tog('jailRent','Аренда, пока владелец у тёщи',[[true,'Берётся'],[false,'Не берётся']])+tog('build','Постройки за ход',[['one','Одна'],['many','Сколько угодно']])+tog('special','Особые клетки: свадьба в Той-хане, Караоке на дубле',[[true,'Вкл'],[false,'Выкл']])+tog('chaos','Режим «Хаос»: каждые 5 кругов новое правило',[[true,'Вкл'],[false,'Выкл']])+tog('goals','Тайные цели (бонус 1 500 ₸)',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
+  '<div class="ogrp"><h3>Правила</h3>'+tog('auction','Аукцион, если не купили',[[true,'Вкл'],[false,'Выкл']])+tog('trade','Обмены между игроками',[[true,'Вкл'],[false,'Выкл']])+tog('cards','Карточки «Событие» и «Апашка»',[[true,'Вкл'],[false,'Выкл']])+tog('events','События в городе',[[true,'Вкл'],[false,'Выкл']])+tog('jailRent','Аренда, пока владелец у тёщи',[[true,'Берётся'],[false,'Не берётся']])+tog('build','Постройки за ход',[['one','Одна'],['many','Сколько угодно']])+tog('special','Особые клетки: свадьба в Той-хане, Караоке на дубле',[[true,'Вкл'],[false,'Выкл']])+tog('chaos','Режим «Хаос»: каждые 5 кругов новое правило',[[true,'Вкл'],[false,'Выкл']])+tog('goals','Тайные цели (бонус 1 500 ₸)',[[true,'Вкл'],[false,'Выкл']])+tog('infl','Рост цен в поздней игре: аренда +50% каждые 5 мин (до ×3)',[[true,'Вкл'],[false,'Выкл']])+'</div>'+
   (isH?'':'<p class="mutp">Настройки выбирает хозяин комнаты.</p>')+'</div>'+
   ((state.spect||[]).length?'<p class="mutp">Зрители: '+state.spect.map(x=>esc(x.name)+(x.online?'':' (нет связи)')).join(', ')+'</p>':'')+
   '<p style="color:var(--mut)">Игроков: '+state.players.length+' из 6.</p>'+(mySpect()&&!isH?(state.players.length<6?UB('playme','Я тоже играю'):'<p>Мест нет — ты смотришь игру.</p>'):'')+
@@ -2280,6 +2328,7 @@ document.addEventListener('click',e=>{
   case 'close':if(e.target===el||el.tagName==='BUTTON'){modal=null;renderModal()}break;
   case 'showset':modal=null;renderModal();showSet(i);break;
   case 'trade':openTrade(el.dataset.p);break;
+  case 'tclosebg':if(e.target===el){tb=null;$('#tradeModal').innerHTML=''}break;
   case 'tclose':tb=null;$('#tradeModal').innerHTML='';break;
   case 'tsend':if(tb){send(tbCmd());tb=null;$('#tradeModal').innerHTML=''}break;
   case 'tpick':{const set=el.dataset.side==='give'?tb.give:tb.get;set.has(i)?set.delete(i):set.add(i);renderTrade();break}
