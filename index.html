@@ -930,7 +930,6 @@ body.trading .cell.tcan:hover{filter:brightness(1.08);z-index:3;outline:2px dash
 .whs{width:100%;height:auto}
 .wrot{transform-origin:100px 100px;transition:transform 3s cubic-bezier(.12,.7,.2,1)}
 .wres{font:800 20px Unbounded,Rubik,sans-serif;color:#2a1a12;background:#f2c81b;border-radius:12px;padding:6px 14px;text-align:center;animation:hsay .35s cubic-bezier(.2,1.4,.4,1)}
-.hosthint{background:#f2a20c22;border:1.5px solid var(--sa);border-radius:12px;padding:8px 12px;font-size:14px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -1121,9 +1120,6 @@ function applyTheme(t){t=THEMES[t]?t:'doner';if(t===THEME_CUR)return false;THEME
 /* ===== Донерполия: правила по ТЗ v2. Исполняются только у хозяина; клиенты используют помощники для отрисовки и причин. ===== */
 const MONO=3;/* весь цвет без домиков: аренда ×3 */
 const LATE_FEE=2000,START_MONEY=12000,GO_PAY=2000,JAIL_FEE=500,LOAN_FEE=0.2,LOAN_RATE=0.1,LOAN_MAX=12000;
-/* аукцион начинается с половины цены заведения */
-const aucMin=i=>Math.round(C[i].price/2/10)*10;
-const nextBid=(au,add)=>au.by?au.bid+add:Math.max(au.min||0,add);
 const AUTO_END=2200,BUY_T=30000,END_T=15000,AUC_T=15000,AUC_EXT=8000,TRADE_T=30000,RESUME_MIN=15000;
 let state=null,NOWV=Date.now();
 const now=()=>NOWV;
@@ -1378,13 +1374,13 @@ function doRoll(p){
  if(d){state.dbl++;if(state.dbl>=3){ev('Три дубля подряд','Слишком везёт. Тёща подозревает неладное.');toJail(p);flow();return}state.extra=true}
  move(p,sum);if(p.jail)state.extra=false;flow()}
 function declineBuy(i){state.pending=null;log('«'+C[i].name+'» остаётся свободным.');state.event=null;state.step='move';flow()}
-function startAuction(i){if(!state.opt.auction)return declineBuy(i);state.pending=null;state.auction={cell:i,bid:0,min:aucMin(i),by:null,ends:now()+AUC_T,cap:{[cur().id]:state.buyCash!=null?state.buyCash:cur().money}};state.step='auction';state.tmr=null;
- log('«'+C[i].name+'» уходит на аукцион!','turn');ev('Аукцион','Торгуются все! «'+C[i].name+'» — ставки от '+fmt(aucMin(i))+'.','#8e44c9')}
+function startAuction(i){if(!state.opt.auction)return declineBuy(i);state.pending=null;state.auction={cell:i,bid:0,by:null,ends:now()+AUC_T,cap:{[cur().id]:state.buyCash!=null?state.buyCash:cur().money}};state.step='auction';state.tmr=null;
+ log('«'+C[i].name+'» уходит на аукцион!','turn');ev('Аукцион','Торгуются все! «'+C[i].name+'» достанется тому, кто больше даст.','#8e44c9')}
 /* распродажа заведений банкрота: по одному аукциону между ходами */
 function nextBkAuction(){if(!state.aq||!state.aq.length||state.auction||state.phase!=='play'||state.step!=='pre')return false;
  while(state.aq.length&&own(state.aq[0]))state.aq.shift();if(!state.aq.length)return false;const i=state.aq.shift();const prev=state.tmr&&state.tmr.ends?Math.max(10000,state.tmr.ends-now()):0;
- state.auction={cell:i,bid:0,min:aucMin(i),by:null,ends:now()+AUC_T,bk:true,prevTmr:prev};state.step='auction';state.tmr=null;
- log('Распродажа имущества банкрота: «'+C[i].name+'» на аукционе (цена '+fmt(C[i].price)+').','turn');ev('Распродажа','Имущество банкрота: «'+C[i].name+'» уходит с молотка. Ставки от '+fmt(aucMin(i))+'!','#8e44c9');return true}
+ state.auction={cell:i,bid:0,by:null,ends:now()+AUC_T,bk:true,prevTmr:prev};state.step='auction';state.tmr=null;
+ log('Распродажа имущества банкрота: «'+C[i].name+'» на аукционе (цена '+fmt(C[i].price)+').','turn');ev('Распродажа','Имущество банкрота: «'+C[i].name+'» уходит с молотка. Ставки от 100 ₸!','#8e44c9');return true}
 function endAuction(){const a=state.auction;state.auction=null;const c=C[a.cell],w=a.by&&P(a.by);
  if(w&&!w.out&&w.money>=a.bid&&!own(a.cell)){w.money-=a.bid;state.props[a.cell]={o:w.id,h:0,m:false};st(w.id).auc++;{const S=state.stats;if(!S.maxDeal||a.bid>S.maxDeal.amt)S.maxDeal={amt:a.bid,who:w.id,cell:a.cell,kind:'auction'}}log(w.name+' выигрывает аукцион: «'+c.name+'» за '+fmt(a.bid),'good');ev('Продано!',w.name+' забирает «'+c.name+'» за '+fmt(a.bid)+'.',w.color)}
  else{log('На «'+c.name+'» никто не позарился.');ev('Аукцион','На «'+c.name+'» никто не позарился. Заведение остаётся свободным.')}
@@ -1461,7 +1457,7 @@ const BOT_AFTER=120000,BOT_DELAY=1500,BOT_KEEP=3000;
 function botFree(p){return free(p)-BOT_KEEP}
 function botStep(t){/* один шаг бота за вызов */
  const c=cur();
- if(state.auction){const au=state.auction,cc=C[au.cell];for(const b of alive().filter(q=>q.bot&&au.by!==q.id&&!openObl(q.id).length)){const nb=nextBid(au,100);
+ if(state.auction){const au=state.auction,cc=C[au.cell];for(const b of alive().filter(q=>q.bot&&au.by!==q.id&&!openObl(q.id).length)){const nb=au.bid+100;
    if(nb<=Math.min(Math.floor(cc.price*0.7/10)*10,botFree(b))){act(b.id,{t:'bid',add:100,seen:au.bid},t);return true}}return false}
  for(const tr of state.trades){const to=P(tr.to);if(to&&to.bot){act(to.id,{t:'tradeans',id:tr.id,ok:false},t);return true}}
  for(const b of alive().filter(q=>q.bot&&openObl(q.id).length)){autoLiquidate(b);settle(b);if(openObl(b.id).length)bankrupt(b);flow();return true}
@@ -1532,7 +1528,7 @@ function act_(pid,a){
   case 'auction':{if(!mine||state.step!=='buy')return'Сейчас нечего отдавать на аукцион';log(p.name+' не стал покупать «'+C[state.pending.cell].name+'»');startAuction(state.pending.cell);return}
   case 'bid':{if(!au)return'Аукцион уже закончился';if(openObl(p.id).length)return'С неоплаченным обязательством ставить нельзя';
    if(au.by===p.id)return'Твоя ставка и так самая большая';const add=+a.add;if(![100,500,1000].includes(add))return'Неверный шаг';
-   if(+a.seen!==au.bid)return'Ставку уже перебили: сейчас '+fmt(au.bid);const nb=nextBid(au,add);if(nb>free(p))return'Не хватает денег на ставку '+fmt(nb);if(au.cap&&au.cap[p.id]!=null&&nb>au.cap[p.id])return'На аукционе можно ставить только деньги, что были до залога: до '+fmt(au.cap[p.id]);
+   if(+a.seen!==au.bid)return'Ставку уже перебили: сейчас '+fmt(au.bid);const nb=au.bid+add;if(nb>free(p))return'Не хватает денег на ставку '+fmt(nb);if(au.cap&&au.cap[p.id]!=null&&nb>au.cap[p.id])return'На аукционе можно ставить только деньги, что были до залога: до '+fmt(au.cap[p.id]);
    au.bid=nb;au.by=p.id;au.ends=Math.max(au.ends,now()+AUC_EXT);log(p.name+' ставит '+fmt(nb));return}
   case 'end':{if(!mine)return'Сейчас ход '+cur().name;if(state.step!=='post')return'Сначала закончи действия хода';if(state.extra)return'Был дубль — бросай ещё раз';
    const w=turnObl();if(w.length)return'Ждём оплаты: '+[...new Set(w.map(o=>P(o.from).name))].join(', ');nextTurn();return}
@@ -1736,8 +1732,6 @@ const WT=(()=>{let w=null,id=0;const cbs=new Map();
   w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onmessage=e=>{const f=cbs.get(e.data);if(f)try{f()}catch(x){console.error(x)}}}catch(e){w=null}
  return{set(fn,ms){if(!w)return setInterval(fn,ms);const k='w'+(++id);cbs.set(k,fn);w.postMessage({c:'set',id:k,ms});return k},
   clear(k){if(k==null)return;if(typeof k==='string'){cbs.delete(k);if(w)w.postMessage({c:'clr',id:k})}else clearInterval(k)}}})();
-/* браузер не «усыпляет» вкладку, которая держит Web Lock — держим его, пока открыта игра */
-try{if(navigator.locks)navigator.locks.request('donerpolia-keepalive',()=>new Promise(()=>{})).catch(()=>{})}catch(e){}
 /* экран не гаснет, пока идёт игра */
 let wakeL=null;async function keepAwake(){try{if(!wakeL&&state&&net.role&&document.visibilityState==='visible'&&navigator.wakeLock){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keepAwake();if(net.role==='host')hostResume(true)}});
@@ -1836,9 +1830,9 @@ WT.set(()=>{if(net.role!=='host'||!state)return;const now=Date.now(),gap=net.las
  if(state.phase==='play'&&tick(Date.now()))ch=true;if(ch)commit()},250);
 
 /* ================= ЗАПАСНОЙ ХОЗЯИН ================= */
-const FAILOVER=35000,FAIL_STEP=15000;
+const FAILOVER=20000,FAIL_STEP=12000;
 function heirs(){if(!state)return[];return state.players.filter(p=>p.id!==state.hostId&&p.pid&&p.pub&&p.online!==false&&!p.bot&&!p.kicked).sort((a,b)=>(a.out?1:0)-(b.out?1:0))}
-function failoverCheck(){if(net.role!=='client'||!state||net.taking||!net.cl||!net.cl.connected||net.keyMismatch||state.phase!=='play'||!myTabActive())return;/* в комнате до старта хозяина не подменяем */
+function failoverCheck(){if(net.role!=='client'||!state||net.taking||!net.cl||!net.cl.connected||net.keyMismatch||state.phase==='over'||!myTabActive())return;
  const gone=Date.now()-net.lastHost;if(gone<FAILOVER)return;const k=heirs().findIndex(p=>p.pid===me.pid);if(k<0||gone<FAILOVER+k*FAIL_STEP)return;takeOver()}
 async function takeOver(){const st=state,seat=mySeat();if(!seat||net.taking)return;net.taking=true;const lost=net.lastHost,code=net.code,old=st.players.find(p=>p.id===st.hostId);
  killConn(true);setStatus('connecting','Хозяин пропал — подхватываем игру…');
@@ -2116,9 +2110,9 @@ function actionsHTML0(){
  h+=trailHTML();
  if(state.event&&!au&&state.step!=='buy'&&!(state.city&&state.event.title===state.city.t))h+='<div class="ev" style="--e:'+(state.event.color||'#f2a20c')+'">'+evIcon()+'<div><h3>'+esc(state.event.title)+'</h3><p>'+esc(state.event.text)+'</p></div></div>';
  if(au){const w=au.by&&P(au.by),cc=C[au.cell];
-  h+='<div class="auc"><div class="auh">'+icon(au.cell,'aui')+'<div><b>«'+esc(cc.name)+'»</b><span>Цена в банке '+fmt(cc.price)+' · старт '+fmt(au.min||0)+'</span></div></div>'+
-   '<div class="aub">'+(w?'<span class="ava sm" style="--c:'+w.color+'">'+aniSVG(w.an)+'</span><b>'+fmt(au.bid)+'</b>&nbsp;— '+esc(w.name):'Ставок пока нет — стартовая цена '+fmt(au.min||0))+'</div>'+tmrHTML(au.ends,AUC_T)+
-   (s&&!s.out?'<div class="btns">'+(au.by?[100,500,1000].map(v=>B({t:'bid',add:v,seen:au.bid},'+'+v.toLocaleString('ru-RU')+' ₸',v===100?'alt':'',false,'gavel')).join(''):B({t:'bid',add:100,seen:au.bid},'Поставить '+fmt(au.min||100),'alt',false,'gavel'))+'</div>':'')+'</div>'+reasonsHTML();
+  h+='<div class="auc"><div class="auh">'+icon(au.cell,'aui')+'<div><b>«'+esc(cc.name)+'»</b><span>Цена в банке '+fmt(cc.price)+'</span></div></div>'+
+   '<div class="aub">'+(w?'<span class="ava sm" style="--c:'+w.color+'">'+aniSVG(w.an)+'</span><b>'+fmt(au.bid)+'</b>&nbsp;— '+esc(w.name):'Ставок пока нет — начни с 100 ₸')+'</div>'+tmrHTML(au.ends,AUC_T)+
+   (s&&!s.out?'<div class="btns">'+[100,500,1000].map(v=>B({t:'bid',add:v,seen:au.bid},'+'+v.toLocaleString('ru-RU')+' ₸',v===100?'alt':'',false,'gavel')).join('')+'</div>':'')+'</div>'+reasonsHTML();
   return h}
  if(mo.length){h+='<div class="debt"><b>Ты должен '+fmt(oblTotal(s.id))+'</b>'+mo.map(o=>'<div>'+oblLine(o)+'</div>').join('')+
    (free(s)<oblTotal(s.id)?'<div class="dh">Не хватает '+fmt(oblTotal(s.id)-free(s))+'. Нажми на своё заведение, чтобы продать постройки или заложить его.</div>':'')+
@@ -2531,7 +2525,7 @@ function renderWait(){const host=state.players.find(p=>p.id===state.hostId),isH=
    return isH?'<span class="vw">'+B(Object.assign({t:'opt'},{[k]:v}),t,(o[k]===v?'alt':'ghost')+' sbtn',true)+badge+'</span>'
    :'<span class="vw"><button class="chipv vote'+(o[k]===v?' on':'')+(myV[k]===v?' mine':'')+'" data-cmd="'+esc(JSON.stringify({t:'vote',k,v}))+'" title="Проголосовать">'+t+'</button>'+badge+'</span>'}).join('')+'</div>';
  $('#wait').innerHTML='<h1>Комната готова</h1><p class="lead" style="margin-bottom:0">Скинь друзьям ссылку или код. Они откроют этот же сайт и введут код.</p><div class="code">'+esc(net.code)+'</div><div class="row"><span class="link">'+esc(shareLink())+'</span>'+UB('copy','Скопировать ссылку','ghost sbtn')+'</div>'+
-  '<p class="mutp">Игра для своих: посторонний со ссылкой может видеть игру.</p>'+(isH?'<p class="hosthint">👑 Ты хозяин: игра идёт через твой браузер. Не закрывай эту вкладку. Сворачивать можно, но в Edge и Chrome лучше добавить сайт в исключения «спящих вкладок».</p>':'')+
+  '<p class="mutp">Игра для своих: посторонний со ссылкой может видеть игру.</p>'+
   '<div class="plist">'+state.players.map(p=>'<div class="pfrow">'+chipHTML(p)+'<span class="pn">'+esc(p.name)+(p.pid===me.pid?' (ты)':'')+' <small>'+esc(aniName(p.an))+'</small></span>'+(p.id===state.hostId?'<span class="tag">хозяин</span>':'')+(p.online?'':'<span class="tag">нет связи</span>')+'</div>').join('')+'</div>'+
   '<h2 class="sub">Выбери свою фигурку</h2><div class="picker">'+ANIMALS.map(an=>{const ow=state.players.find(q=>q.an===an.k),mine=ow&&ow.pid===me.pid,col=ow?ow.color:'#6b4a3a';
    return '<button class="pick'+(mine?' on':'')+'" data-cmd="'+esc(JSON.stringify({t:'pick',k:an.k}))+'"'+(ow&&!mine?' disabled':'')+' style="--c:'+col+'"><span class="chip big">'+aniSVG(an.k)+'</span><b>'+an.n+'</b><small>'+(ow?esc(mine?'ты':ow.name):'свободно')+'</small></button>'}).join('')+'</div>'+
@@ -2544,7 +2538,7 @@ function renderConn(){const cn=$('#conn');let t='',btn='';
  else if(net.status==='lost'){t=net.text||'Нет связи, переподключаемся…';if(net.role==='host'&&net.offline&&Date.now()-net.offSince>60000)btn=UB('migrate','Перенести на другой сервер','ghost')}
  else if(net.keyMismatch){t='Ключ хозяина изменился: он вернулся с другого устройства — или это подделка.';btn=UB('trustkey','Доверять новому ключу','ghost')}
  else if(state&&hostLost()){const hs=P(state.hostId),hn=hs?hs.name:'Хозяин',H=heirs(),k=H.findIndex(p=>p.pid===me.pid),gone=Date.now()-net.lastHost;
-  if(net.taking)t='Подхватываем игру…';else if(!H.length||state.phase!=='play')t=hn+' (хозяин) отключился, ждём его'+(state.phase==='lobby'?'. Как только он вернётся, всё продолжится.':'. Игра на паузе.');
+  if(net.taking)t='Подхватываем игру…';else if(!H.length||state.phase==='over')t=hn+' (хозяин) отключился, ждём его. Игра на паузе.';
   else{const left=Math.max(1,Math.ceil((FAILOVER+Math.max(0,k)*FAIL_STEP-gone)/1000));t=hn+' (хозяин) отключился. Игра на паузе. '+(k===0?'Если он не вернётся, через '+left+' с игру подхватишь ты.':k>0?'Если он не вернётся, игру подхватит '+H[0].name+'.':'Если он не вернётся, игру подхватит '+H[0].name+'.')}}
  else if(state&&!myTabActive()){t='Игра открыта в другой вкладке';btn=UB('playhere','Играть здесь','ghost')}
  else if(net.role==='client'&&state&&!mySeat()&&mySpect()){t=state.phase==='lobby'?'Ты зритель':'Ты зритель: смотришь игру и можешь писать в чат'}
